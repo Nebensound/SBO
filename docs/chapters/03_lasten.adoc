@@ -2,7 +2,9 @@ ifndef::sbo-header-loaded[]
 include::../common-header.adoc[]
 endif::[]
 
-= Lastannahmen und Bemessung
+[#lasten]
+= Lasten und Sicherheiten
+
 [abstract]
 Dieses Kapitel definiert die maßgebenden Lasten für die Bemessung von Gleis, Unterbau und Fahrzeugen.
 
@@ -38,6 +40,7 @@ Wobei:
 
 Eine gleichmäßige Lastverteilung DARF nur angenommen werden, wenn die Fahrzeugbauart dies erzwingt.
 
+[#ungleiche-last]
 ==== Bei ungleichmäßiger Lastverteilung
 
 Bei bekannter Schwerpunktlage:
@@ -53,7 +56,7 @@ Wobei:
 * stem:[l_"Achsabstand"] – Achsabstand [mm]
 * stem:[n_"Räder/Achse"] – Anzahl der Räder pro Achse (typisch 2)
 
-Bei unbekannter Lastverteilung MUSS ein Ungleichverteilungsfaktor stem:[f_"Ungl" = {ungleichverteilungsfaktor}] angesetzt werden:
+Bei unbekannter Lastverteilung MUSS ein Ungleichverteilungsfaktor stem:[f_"Ungl"] von {ungleichverteilungsfaktor} angesetzt werden:
 
 [stem]
 ++++
@@ -122,10 +125,19 @@ Bei lokalen Unregelmäßigkeiten (Setzungen einzelner Schwellen, Fremdkörper, �
 
 [stem]
 ++++
-Q_"lokal" = max(Q_"dyn"; 1.6 * Q_"stat")
+Q_"lokal" = max(Q_"dyn"; Q_"einzel")
 ++++
 
-Wobei der Faktor 1,6 lokale Überlasten infolge Setzung und Gleisunruhe repräsentiert.
+stem:[Q_"einzel"] ist der feste Wert der Lastklasse:
+
+[cols="1,2", options="header"]
+|===
+| Lastklasse | Einzelne Radüberlast
+
+| L1 | {l1-radlast-single}
+| L2 | {l2-radlast-single}
+| L3 | {l3-radlast-single}
+|===
 
 [IMPORTANT]
 ====
@@ -149,7 +161,7 @@ Punktlastige Ladung DARF nur transportiert werden, wenn:
 * die resultierende Radlast innerhalb der zulässigen Lastklasse liegt, UND
 * die Ladung gegen Verrutschen gesichert ist
 
-Die Berechnung MUSS nach Abschnitt 3.1 erfolgen (ungleichmäßige Lastverteilung).
+Die Berechnung MUSS mit ungleichmäßiger Lastverteilung erfolgen (siehe <<ungleiche-last>>).
 
 == Sondertransporte
 
@@ -170,3 +182,15 @@ Sondertransporte MÜSSEN folgende Bedingungen erfüllen:
 ====
 Sondertransporte dürfen nur auf Streckenabschnitten erfolgen, für die die erhöhte Last nachgewiesen wurde.
 ====
+
+== Sicherheiten
+
+Der Nachweis einer tragenden Komponente erfolgt mit der größten Last, die nach diesem Kapitel auftreten kann, also mit stem:[Q_"lokal"] für Schiene, Schwelle und Rad.
+
+[stem]
+++++
+"Sicherheit" = "Tragfähigkeit" / "größte Last"
+++++
+
+Die Sicherheit SOLLTE mindestens {sicherheit-tragend} betragen. Als Tragfähigkeit von Stahl gilt die Streckgrenze. +
+_Reifegrad: Arbeitswert_

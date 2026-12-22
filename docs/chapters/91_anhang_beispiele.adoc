@@ -1,0 +1,47 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+[appendix#beispielrechnungen]
+= Beispielrechnungen
+
+== Eine volle Lore bergauf bei Nässe
+
+Lokomotive 700 kg, Lore 440 kg, Steigung 5 %, Rollwiderstand 1,5 %.
+
+* Widerstand: 1140 kg × 9,81 m/s² × (0,05 + 0,015) = 727 N
+* Zugkraft aus Haftung: 700 kg × 9,81 m/s² × 0,12 = 824 N
+* Ergebnis: Die Lokomotive fährt an.
+
+== Drei volle Loren auf 10 %
+
+Zugmasse 1960 kg, Rollwiderstand 1,5 %.
+
+* Widerstand: 1960 kg × 9,81 m/s² × (0,10 + 0,015) = 2211 N
+* Die Haftung reicht nicht, die Mittelschiene ist nötig.
+* Anpresskraft je Rolle bei Reibwert 0,3: 2211 N / (2 × 0,3) = 3685 N
+* Zugkraft der Kupplung mit Sicherheit 2: 4422 N
+
+== Bremszange einer Lore auf 10 %
+
+Lore 500 kg, Reibwert 0,3, zwei Backen.
+
+* Hangabtrieb: 500 kg × 9,81 m/s² × 0,10 = 491 N
+* Anhalten mit 0,5 m/s²: 250 N
+* Zusammen 741 N, mit Sicherheit 2: 1481 N
+* Federkraft: 1481 N / (2 × 0,3) = 2468 N
+
+== Radlast der Kipplore
+
+Fahrgestell 120 kg, Sand 320 kg.
+
+* Gleichmäßig: 440 kg / 4 = 110 kg je Rad
+* Ungleich verteilt: 110 kg × 1,4 = 154 kg je Rad
+* Ergebnis: Lastklasse L2
+
+== Biegung der Schiene
+
+Einzelne Radlast 400 kg, Schwellenabstand 225 mm, Widerstandsmoment 1575 mm³.
+
+* Einzelnes Stück, Moment F × l / 4: 140 N/mm², Sicherheit 1,7
+* Durchlaufende Schiene, Moment 0,171 × F × l: 96 N/mm², Sicherheit 2,5

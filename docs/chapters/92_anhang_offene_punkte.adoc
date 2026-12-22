@@ -1,0 +1,26 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+[appendix]
+= Offene Punkte
+
+Reihenfolge nach dem Bauablauf. Die ersten vier Punkte sind Voraussetzung für das Testgleis.
+
+[cols="1,5,3", options="header"]
+|===
+| Nr. | Zu entscheiden | Kapitel
+
+| 1 | Radprofil, Schienenkopf, Schienenneigung und Spurweitentoleranz | <<raeder>>
+| 2 | Klemme und Einlegeteil | Schwellen und Befestigung
+| 3 | Querschnitt, Betongüte und Fasergehalt der Schwelle | Schwellen und Befestigung
+| 4 | Schweißnaht und Schienenstoß | Schiene
+| 5 | Grenzwerte der Gleislage, Übergangsbögen | Spurweite, Bettung
+| 6 | Lastklasse L1 und Geschwindigkeitsklasse V1 behalten oder streichen | Klassen
+| 7 | Kupplung nach dem Musterpaar | Fahrgestell
+| 8 | Verschleißgrenzen und Prüfprotokoll | Prüfung
+| 9 | Rille im Beton | Sonderbauformen
+| 10 | Antrieb der Lokomotive | Lokomotive
+| 11 | Hebebühne und Weichen | Sonderbauformen
+| 12 | Personenverkehr | <<personenverkehr>>
+|===

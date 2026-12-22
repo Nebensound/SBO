@@ -1,0 +1,48 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+[#personenverkehr]
+= Personenverkehr
+
+[abstract]
+Dieses Kapitel hält fest, unter welchem Vorbehalt Personen befördert werden dürfen (Betriebsart BP).
+
+[IMPORTANT]
+====
+Personenverkehr ist nach dieser Fassung *nicht* zugelassen. Er wird erst freigegeben, wenn dieses Kapitel ausgearbeitet und die Nachweise erbracht sind.
+====
+
+== Was schon jetzt berücksichtigt wird
+
+* Lichte Höhe von {lichtraum-hoehe-person} mm, wo sie ohne großen Aufwand möglich ist
+* Selbsttätige Bremse an jedem Fahrzeug
+* Eine Hebebühne wird nicht für Personen ausgelegt
+
+== Mindestwerte für die spätere Ausarbeitung
+
+[cols="3,2", options="header"]
+|===
+| Größe | Wert
+
+| Verzögerung | mindestens {bp-brems-verzoegerung} m/s²
+| Längsneigung dauernd | höchstens {bp-gefaelle-dauer} %
+| Längsneigung im Bogen | höchstens {bp-gefaelle-kurve} %
+| Überhöhung | keine
+|===
+
+_Reifegrad: Arbeitswert_
+
+== Offene Punkte
+
+// TODO(#63): Zusätzliche Sicherheitsanforderungen ausarbeiten
+// TODO(#66): Zulässige Geschwindigkeiten ausarbeiten
+// TODO(#67): Bremsanforderungen ausarbeiten
+// TODO(#65): Fahrzeuge und Einrichtungen ausarbeiten
+// TODO(#42): Personenfahrzeuge ausarbeiten
+// TODO(#72): Streckenfreigabe ausarbeiten
+* Zweite, unabhängige Bremse
+* Sitzhöhe, Haltegriffe, Fußschutz und Standsicherheit mit Personen
+* Zulässige Geschwindigkeit
+* Notbremse für Mitfahrende
+* Freigabe der Strecke und wiederkehrende Prüfung

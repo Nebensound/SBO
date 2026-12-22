@@ -1,0 +1,152 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+= Spurweite, Bögen und Lichtraum
+
+[abstract]
+Dieses Kapitel definiert Spurweite, Radien, zulässige Bogengeschwindigkeiten, Übergänge und den freizuhaltenden Raum.
+
+== Spurweite und Toleranzen
+
+=== Anforderung
+
+Die Spurweite ist die geometrische Grundlage für das Zusammenspiel von Fahrzeug und Gleis. Sie beeinflusst Laufstabilität, Spurkranzbeanspruchung und Entgleisungssicherheit.
+
+Die Nenn-Spurweite beträgt *{spurweite} mm*. +
+_Reifegrad: Festgelegt_
+
+=== Zulässige Abweichungen
+
+[cols="3,2,2", options="header"]
+|===
+| Bereich | min [mm] | max [mm]
+
+| Gerade und Bögen ab {radius-strecke} m
+| {spurweite-min}
+| {spurweite-max}
+
+| Bögen unter {radius-strecke} m
+| {spurweite-bogen-min}
+| {spurweite-bogen-max}
+|===
+
+_Reifegrad: Arbeitswert, abhängig vom Radprofil in <<raeder>>_
+
+IMPORTANT: Eine Unterschreitung der Nenn-Spurweite in Bögen unter {radius-strecke} m ist unzulässig.
+
+=== Messung
+
+// TODO(#27): Messhöhe und Toleranzen mit dem Radprofil festlegen
+* Gemessen wird der kleinste Abstand der Innenkanten beider Schienenköpfe.
+* Messbereich: 0 bis {spurweite-messhoehe} mm unter der Schienenoberkante. Das überträgt das Messverfahren der ESBO (bis 14 mm) in den Maßstab 1:5. +
+_Reifegrad: Arbeitswert_
+* Gemessen wird im unbelasteten Zustand; maßgebend ist der ungünstigste Wert.
+
+Überschreitungen der Grenzwerte sind betrieblich nicht kompensierbar.
+
+== Fester Achsstand
+
+Der feste Achsstand ist der Abstand zwischen zwei nicht gegeneinander lenkbaren Radsätzen. Je größer er ist, desto größer werden Mindestradius, Querkräfte und Verschleiß.
+
+Der feste Achsstand DARF höchstens *{achsstand-max} mm* betragen. Größere Fahrzeuge brauchen Drehgestelle oder lenkbare Achsen. +
+_Reifegrad: Arbeitswert_
+
+== Mindestradien
+
+[cols="3,2,2", options="header"]
+|===
+| Anwendung | Mindestradius | Geschwindigkeit
+
+| Strecke
+| {radius-strecke} m
+| nach <<bogengeschwindigkeit>>
+
+| Rangieren, Abstellgleise
+| {radius-rangieren} m
+| höchstens {v3-max} km/h
+|===
+
+_Reifegrad: {radius-strecke} m festgelegt, {radius-rangieren} m Arbeitswert; beide für {achsstand-max} mm Achsstand_
+
+Größere Radien sind immer vorzuziehen.
+
+[#bogengeschwindigkeit]
+=== Geschwindigkeit im Bogen
+
+Im Bogen wirkt eine Fliehkraft, die das Fahrzeug nach außen kippt. Bei der schmalen Spur ist das die maßgebende Grenze, nicht der Achsstand.
+
+[stem]
+++++
+v_"zul" = sqrt((g * R * b) / (h * S))
+++++
+
+* stem:[b] – halbe Stützweite, angesetzt mit 0,1435 m
+* stem:[h] – Schwerpunkthöhe des beladenen Fahrzeugs über SO, angesetzt mit {schwerpunkt-hoehe} m
+* stem:[S] – Kippsicherheit, angesetzt mit {sicherheit-tragend}
+* stem:[R] – Bogenradius in m
+
+[cols="2,2,2,2", options="header"]
+|===
+| Radius | rechnerisch zulässig | kippt rechnerisch bei | anzuwenden
+
+| 4 m | 9,0 km/h | 12,7 km/h | 5 km/h
+| 6 m | 11,0 km/h | 15,6 km/h | 10 km/h
+| 10 m | 14,2 km/h | 20,1 km/h | 14 km/h
+| ab 12 m | 15,6 km/h | 22,1 km/h | 15 km/h
+|===
+
+_Reifegrad: Arbeitswert. Liegt der Schwerpunkt höher als {schwerpunkt-hoehe} m, MUSS neu gerechnet werden._
+
+== Kurven in Längsneigung
+
+In Bögen mit Steigung überlagern sich Seitenkräfte, Längskräfte und der Bogenwiderstand. Die zulässige Längsneigung MUSS deshalb um den Bogenwiderstand vermindert werden (siehe <<ausgleichsneigung>>).
+
+== Überhöhung
+
+Überhöhung wird nicht angewendet:
+
+* Bei den vorgesehenen Geschwindigkeiten ist ihr Nutzen gering.
+* Steht ein Zug im überhöhten Bogen, kippt er leichter nach innen.
+* Klemmrollen und Zangen an der Mittelschiene setzen ein waagerechtes Gleis voraus.
+
+_Reifegrad: Arbeitswert_
+
+== Übergänge und Gleisverziehungen
+
+Unzulässig sind sprunghafte Richtungsänderungen, Knicke und abrupte Änderungen der Spurweite.
+
+Zwischen zwei Gegenbögen SOLLTE eine Gerade liegen, die mindestens so lang ist wie das längste Fahrzeug über Kupplung. +
+_Reifegrad: Arbeitswert_
+
+// TODO(#23): Übergangsbögen und zulässige Verwindung festlegen
+_Offen: Länge der Übergangsbögen und Grenzwert der Verwindung. Beides wird am Testgleis ermittelt._
+
+[#lichtraum]
+== Lichtraum
+
+[cols="3,2,3", options="header"]
+|===
+| Maß | Wert | Bemerkung
+
+| Breite der Fahrzeuge samt Ladung
+| höchstens {fahrzeug-breite} mm
+| nichts darf überstehen
+
+| Lichte Breite an festen Bauteilen
+| mindestens {lichtraum-breite} mm
+| nur in der Geraden und bei Schritttempo
+
+| Lichte Höhe über SO, Güter
+| mindestens {lichtraum-hoehe-gueter} mm
+| Ladung bis {ladehoehe-holz} mm über Ladefläche
+
+| Lichte Höhe über SO, sitzende Person
+| mindestens {lichtraum-hoehe-person} mm
+| ohne Sitzbank
+|===
+
+_Reifegrad: Arbeitswert_
+
+// TODO(#54): Bogenzuschlag und Abstand zu Personen neben dem Gleis festlegen
+_Offen: Zuschlag in Bögen, Abstand zu Personen neben dem Gleis und Regelabstand außerhalb von Engstellen._

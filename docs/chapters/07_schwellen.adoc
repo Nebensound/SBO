@@ -1,0 +1,83 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+= Schwellen und Befestigung
+
+[abstract]
+Dieses Kapitel definiert Schwellen aus Beton und Holz, ihre Anwendung, die Befestigung der Schienen und die Prüfung.
+
+== Anforderung
+
+Schwellen verteilen die Radlasten in die Bettung, halten die Spurweite und verhindern ein seitliches Wandern der Schienen.
+
+[cols="3,3", options="header"]
+|===
+| Maß | Wert
+
+| Länge | {schwelle-laenge} mm
+| Regelabstand, Mitte zu Mitte | {schwellenabstand} mm
+| Größter Abstand für L2 | {schwellenabstand-max-l2} mm, nur mit Nachweis
+|===
+
+_Reifegrad: Festgelegt; der größte Abstand ist ein Arbeitswert_
+
+In engen Bögen und am Schienenstoß SOLLTE der Abstand verringert werden.
+
+== Wahl der Bauart
+
+[cols="2,3,3", options="header"]
+|===
+| | Beton | Holz
+
+| Anwendung | Hauptstrecke | umlegbare Gleise, Nebenstrecken
+| Masse je Schwelle | rund 10 kg | Buche rund 3 kg
+| Masse je Meter Gleis, nur Schwellen | rund 43 kg | Buche rund 15 kg
+| Vorteil | lange Lebensdauer, liegt satt | leicht zu tragen und zu verlegen
+|===
+
+_Reifegrad: Anwendung festgelegt, Massen gerechnet mit 4 Litern je Schwelle_
+
+== Betonschwelle
+
+* In einer Form aus dem 3D-Drucker gegossen
+* Bewehrt mit kurzen Fasern aus alkalibeständigem Glas statt mit Stahlmatten
+* Oberseite mit leichtem Gefälle, damit kein Wasser steht
+* Einlegeteile für die Befestigung werden mit eingegossen
+
+_Reifegrad: Prinzip festgelegt_
+
+// TODO(#47): Querschnitt, Betongüte, Fasergehalt und Einlegeteil der Schwelle festlegen
+_Offen: Querschnitt (Richtwert rund 80 cm²), Betongüte, Fasergehalt und Einlegeteil._
+
+== Holzschwelle
+
+* Rotbuche oder Hainbuche aus halbierten Scheiten, Oberseite plan gefräst
+* Beide Hölzer sind im Freien ungeschützt nicht dauerhaft. Sie MÜSSEN durch und durch getränkt sein.
+* Vor dem Tränken trocknen, dann in Wachs bei 115 bis 125 °C zwei bis vier Stunden auskochen und im Wachs abkühlen lassen
+* Bohrungen nach dem Auskochen auf Maß fräsen und die Wände mit heißem Wachs nachbehandeln
+
+_Reifegrad: Holzart und Verfahren Arbeitswert, an Probestücken zu bestätigen_
+
+WARNING: Nasses Holz lässt heißes Wachs aufschäumen und spritzen. Nur trockenes Holz einlegen, langsam erwärmen, nie über offener Flamme. Die Temperatur MUSS geregelt und zusätzlich unabhängig begrenzt sein.
+
+Nadelholz wie Fichte ist nicht vorgesehen: Es ist weich, und das Wachs dringt schlecht ein.
+
+== Befestigung
+
+* Schienen MÜSSEN geklemmt sein. Geschweißte oder eingeklebte Verbindungen sind unzulässig.
+* Schiene, Schwelle und Klemmen MÜSSEN lösbar und wiederverwendbar sein. Sicherungsscheiben dürfen Verschleißteile sein.
+* Beton- und Holzschwellen SOLLTEN dieselbe Klemme verwenden.
+* Innerhalb der Spur DARF kein Teil höher als {befestigung-hoehe-max} mm über der Unterkante des Schienenfußes stehen, damit der Spurkranz frei läuft.
+
+_Reifegrad: Klemmprinzip festgelegt, Höhe Arbeitswert_
+
+_Offen: Bauform der Klemme. Untersucht werden eine U-Klemme mit M10-Dübel und eine Klemmscheibe mit Abstandsstück._
+
+== Nachweis
+
+* Schwelle auf zwei Auflagern unter den Schienen und in der Mitte unterstützt prüfen, jeweils mit der *{sicherheit-tragend}-fachen* einzelnen Radüberlast je Schiene. Für L2 sind das 800 kg.
+* Es DÜRFEN keine durchgehenden Risse auftreten, und die Spurweite MUSS innerhalb der Toleranz bleiben.
+* Je Herstellungsserie ist mindestens eine Schwelle zu prüfen.
+
+_Reifegrad: Arbeitswert_

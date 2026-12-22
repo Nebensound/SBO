@@ -1,0 +1,310 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+= Zweck, Begriffe und Grundsätze
+
+[abstract]
+Dieses Kapitel erläutert Zweck, Status und Aufbau dieser Spezifikation, die verwendeten Begriffe und die Grundsätze der Auslegung.
+
+== Zweck und Geltungsbereich
+
+Diese Spezifikation gilt für Schmalspurbahnen mit *{spurweite} mm* Spurweite. Das entspricht der Normalspur im Maßstab 1:5.
+
+Sie fasst in einem Dokument zusammen, was bei der Eisenbahn auf mehrere Unterlagen verteilt ist:
+
+* Grenzwerte für Strecke, Fahrzeuge und Betrieb
+* Bauart, Maße und Werkstoffe der Bauteile
+* Rechenwege und Nachweise
+* Prüfungen und Verschleißgrenzen
+
+Andere Spurweiten sind nicht Gegenstand dieser Spezifikation. Streckenführung, Termine und Kosten einer einzelnen Anlage gehören in deren Planung.
+
+=== Aufbau der technischen Abschnitte
+
+Die Abschnitte in Teil B und Teil C beantworten, soweit sinnvoll, vier Fragen:
+
+Anforderung:: Was muss das Bauteil leisten?
+Bauart:: Wie ist es ausgeführt, mit welchen Maßen und Werkstoffen?
+Nachweis:: Wie wird gezeigt, dass die Anforderung erfüllt ist?
+Prüfung:: Was wird kontrolliert, und wann ist die Grenze erreicht?
+
+=== Reifegrad der Angaben
+
+[cols="1,4", options="header"]
+|===
+| Kennzeichen | Bedeutung
+
+| *Festgelegt*
+| Entschieden und Grundlage für den Bau
+
+| *Arbeitswert*
+| Begründeter Vorschlag, der durch Rechnung oder Versuch noch zu bestätigen ist
+
+| *Offen*
+| Noch zu entscheiden; vorher wird das Teil nicht gebaut
+|===
+
+=== Grundregel der Zulässigkeit
+
+Die Zulässigkeit einer Konfiguration ergibt sich immer aus dem *Minimum aller relevanten Begrenzungen*:
+
+[source]
+----
+Zulässigkeit = min(Last, Geometrie, Geschwindigkeit, Betrieb, Sicherheit)
+----
+
+Kein einzelner Parameter kann isoliert betrachtet werden.
+
+== Nicht-amtlicher Status der SBO
+
+[IMPORTANT]
+====
+SBO ist kein Gesetz, keine amtliche Norm, sondern eine strukturierte Engineering-Spezifikation. Die Anwendung erfolgt auf eigene Verantwortung.
+====
+
+Diese Spezifikation dient als:
+
+* Planungs- und Baugrundlage für private Schmalspurbahnen mit {spurweite} mm
+* Dokumentationsrahmen für gebaute Anlagen
+
+== Abgrenzung zu Normen und Gesetzen
+
+Diese Spezifikation ist privat und ohne rechtlichen Charakter. Sie ist inspiriert von folgenden Regelwerken:
+
+* *EBO* – Eisenbahn-Bau- und Betriebsordnung (Deutschland)
+* *ESBO* – Eisenbahn-Bau- und Betriebsordnung für Schmalspurbahnen (Deutschland)
+* *BOA* – Bau- und Betriebsordnung für Anschlussbahnen (Deutschland)
+* *EN 13803* – Railway applications – Track – Track alignment design parameters
+* *EN 13848* – Railway applications – Track – Track geometry quality
+
+[IMPORTANT]
+====
+Wo öffentliche Verkehrsflächen berührt werden oder gewerblicher Personenverkehr stattfindet, MÜSSEN die geltenden gesetzlichen Vorschriften beachtet werden. SBO ersetzt keine Gesetze, Verordnungen oder amtlichen Normen.
+====
+
+== Begriffe und Abkürzungen
+
+=== Normativer Sprachgebrauch
+
+Diese Spezifikation nutzt folgende Schlüsselwörter nach RFC 2119:
+
+MUSS:: Verpflichtende Anforderung. Abweichung führt zur Nichtkonformität.
+SOLLTE:: Empfohlene Anforderung. Abweichung nur mit fundierter Begründung.
+KANN:: Optionale Möglichkeit. Frei wählbar ohne Konformitätsverlust.
+
+=== Grundbegriffe
+
+Spurweite:: Der minimale lichte Abstand zwischen den Innenkanten der Schienenköpfe.
+
+Radlast:: Die auf ein einzelnes Rad wirkende statische Vertikalkraft (Leitgröße für Klassifizierung).
+
+Achslast:: Die Summe der Radlasten der Räder einer Achse.
+
+Bemessungsradlast:: Die dynamisch erhöhte Radlast zur Auslegung von Gleis und Fahrzeug.
+
+Fester Achsstand:: Der Abstand zwischen dem äußersten Radsatz am vorderen und hinteren Ende eines starren Fahrwerks (begrenzt befahrbaren Mindestradius).
+
+Adhäsionsmasse:: Jener Teil der Lokomotivmasse, der auf angetriebenen Achsen lastet und für die Kraftübertragung verfügbar ist.
+
+Mindestradius:: Der kleinste zulässige Gleisbogenradius, gemessen als Gleisachsradius (Mitte zwischen den Schienen).
+
+Überhöhung:: Die vertikale Differenz zwischen äußerer und innerer Schiene im Gleisbogen.
+
+Längsneigung:: Die Steigung oder das Gefälle der Gleistrasse in Fahrtrichtung, angegeben in Prozent (%).
+
+Mittelschiene:: Eine zusätzliche Schiene in Gleismitte, an der Klemmrollen und Bremszangen seitlich angreifen.
+
+Schienenoberkante (SO):: Die Lauffläche der Fahrschienen; Bezugshöhe für alle Höhenmaße der Fahrzeuge.
+
+Lore:: Zweiachsiger Güterwagen auf dem Einheitsfahrgestell.
+
+Triebkopf:: Fahrgestell der späteren Lokomotive, zunächst ohne Antrieb.
+
+Streckenklasse:: Die Kombination aus Lastklasse (L), Geschwindigkeitsklasse (V) und Betriebsart (B).
+
+Designfall:: Das ungünstigste, aber betrieblich zu erwartende Szenario (z.B. nasse Schienen, maximale Last, volle Geschwindigkeit).
+
+=== Abkürzungen
+
+[cols="1,3"]
+|===
+| Abkürzung | Bedeutung
+
+| SBO
+| Schmalspurbahn-Ordnungswerk
+
+| L
+| Lastklasse (Last/Load)
+
+| V
+| Geschwindigkeitsklasse (Velocity)
+
+| B
+| Betriebsart (BG Güter / BA Arbeitsfahrt / BP Personen)
+
+| SO
+| Schienenoberkante
+
+| Q
+| Radlast
+
+| A
+| Achslast
+
+| stem:[phi]
+| Dynamikfaktor (geschwindigkeitsabhängig)
+
+| stem:[mu]
+| Haftreibungskoeffizient Rad/Schiene
+|===
+
+== Dokumentstruktur und Änderungsprinzip
+
+=== Versionierung
+
+Diese Spezifikation folgt https://semver.org/lang/de/[Semantic Versioning] (MAJOR.MINOR.PATCH):
+
+* *MAJOR*: Inkompatible Änderungen (z.B. Verschärfung von Grenzwerten)
+* *MINOR*: Abwärtskompatible neue Funktionalität (z.B. neue Kapitel)
+* *PATCH*: Abwärtskompatible Korrekturen
+
+=== Änderungshistorie
+
+Alle Änderungen MÜSSEN in der Änderungshistorie im Anhang dokumentiert werden.
+
+== Einsatzarten
+
+Diese Spezifikation unterscheidet drei Einsatzarten, die unterschiedliche Sicherheits- und Komfortanforderungen stellen:
+
+=== Güterverkehr
+
+* Transport von Gütern, Materialien, Werkstücken
+* Keine Personenbeförderung (außer gegebenenfalls Begleitpersonal im Führerstand)
+* Geschwindigkeiten typischerweise niedrig bis moderat
+* Fokus: Robustheit, Tragfähigkeit, Wirtschaftlichkeit
+
+[NOTE]
+====
+Betriebsart: *BG* (Güterverkehr)
+====
+
+=== Arbeits-/Betriebsfahrten
+
+* Betriebsinterne Fahrten für Instandhaltung, Montage, Material-Transport
+* Begleitpersonal auf Fahrzeugen (nicht als Fahrgäste)
+* Eingeschränkte Sicherheitsvorkehrungen zulässig
+* Fokus: Flexibilität, pragmatische Lösungen
+
+[NOTE]
+====
+Betriebsart: *BA* (Arbeitsfahrt)
+====
+
+=== Personenverkehr (Klasse P)
+
+* Transport von Fahrgästen ohne Fachkenntnisse
+* Höchste Sicherheits- und Komfortanforderungen
+* Verschärfte Grenzwerte für Geschwindigkeit, Bremsen, Stabilität
+* Zulassung und Freigabeprozess erforderlich
+
+[IMPORTANT]
+====
+Betriebsart: *BP* (Personenverkehr)
+
+Personenverkehr unterliegt zusätzlichen Anforderungen, die im Kapitel <<personenverkehr>> detailliert definiert sind.
+====
+
+== Betriebsphilosophie
+
+Diese Spezifikation basiert auf folgenden Grundprinzipien:
+
+=== Pragmatismus
+
+* Lösungen sollen technisch fundiert, aber praktisch umsetzbar sein
+* Überdimensionierung wird vermieden
+* Proportionalität zwischen Aufwand und Risiko
+
+=== Deterministisches Design
+
+* Alle Grenzwerte und Berechnungen basieren auf physikalischen Modellen
+* Sicherheitsfaktoren sind explizit und nachvollziehbar
+* Keine impliziten oder nicht nachvollziehbaren Annahmen („Black Box“-Modelle)
+
+=== Modularität
+
+* Lastklassen, Geschwindigkeitsklassen und Betriebsarten sind kombinierbar
+* Streckenabschnitte können unterschiedliche Klassen haben
+* Fahrzeuge können für mehrere Klassen ausgelegt werden
+
+=== Eigenbau
+
+* Bauteile sollen mit den Mitteln einer gut ausgestatteten Werkstatt herstellbar sein
+* Möglichst viele Teile sind gleich; Verschleißteile sind einzeln tauschbar
+* Nachweise können durch Rechnung oder durch Versuch erbracht werden
+
+== Sicherheitsgrundsätze
+
+Bei der Auslegung von Anlagen und Fahrzeugen nach dieser Spezifikation gelten folgende Grundsätze:
+
+=== Konservative Auslegung
+
+Im Zweifel oder bei fehlenden Daten MUSS die konservative (sicherheitsseitige) Annahme gewählt werden.
+
+Beispiele:
+
+* Haftreibung: Designfall ist *nasse* Schiene (Haftwert {mu-bremsen} beim Bremsen)
+* Dynamikfaktoren: Ungünstigste Kombination aus Last und Geschwindigkeit
+* Bremswege: Verschleißzustand, nicht Neuzustand
+
+=== Reserve tragender Teile
+
+Tragende Bauteile, Kupplungen und Bremsen SOLLTEN mindestens das *{sicherheit-tragend}-Fache* der größten zu erwartenden Last aushalten. +
+_Reifegrad: Arbeitswert_
+
+=== Einfache Bedienung
+
+Die Bahn MUSS auch von Personen ohne technische Vorkenntnisse sicher bedient werden können:
+
+* Loslassen des Bedienhebels führt zum Bremsen
+* Jeder Defekt führt zum Stillstand
+* Quetschstellen an Rädern, Zangen und beweglichen Teilen sind abgedeckt
+
+_Reifegrad: Grundsatz festgelegt, Ausführung Arbeitswert_
+
+=== Personenschutz
+
+Personenverkehr (Klasse BP) unterliegt verschärften Anforderungen:
+
+* Redundante Bremssysteme
+* Strengere Geschwindigkeitslimits in Kurven und Gefälle
+* Zusätzliche Stabilität gegen Kippen
+* Regelmäßige Prüfungen und Dokumentation
+
+[IMPORTANT]
+====
+Anlagen und Fahrzeuge, die für Personenverkehr genutzt werden sollen, MÜSSEN explizit dafür ausgelegt und nachgewiesen werden. Eine Auslegung für Güterverkehr ist nicht ausreichend.
+====
+
+=== Kein Optimierungsdruck auf Sicherheit
+
+Sicherheitsrelevante Parameter DÜRFEN NICHT durch Optimierung anderer Faktoren geschwächt werden.
+
+Beispiele für *unzulässige* Kompromisse:
+
+* Verringerung der Bremskraft zur Erhöhung der Nutzlast
+* Vergrößerung der Geschwindigkeit durch Reduktion von Sicherheitsfaktoren
+* Verzicht auf Prüfungen zur Kosteneinsparung
+
+=== Designfall: Ungünstigste Betriebsbedingung
+
+Die Auslegung MUSS für die *ungünstigste, aber betrieblich zu erwartende* Kombination erfolgen:
+
+* Maximale Last + maximale Geschwindigkeit + nasse Schiene + Verschleiß
+* Vollbesetzung + maximales Gefälle + Notbremsung
+* Winterbetrieb ist kein Designfall, sondern ein Betriebszustand mit reduzierten Parametern
+
+[NOTE]
+====
+Extremszenarien wie Sabotage, Erdbeben oder absichtliches Fehlverhalten sind nicht Teil des Designfalls, können aber in Risikoanalysen betrachtet werden.
+====

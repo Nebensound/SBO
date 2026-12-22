@@ -1,0 +1,67 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+= Prüfung und Verschleißgrenzen
+
+[abstract]
+Dieses Kapitel definiert Prüfungen, Intervalle, Verschleißgrenzen und Aufzeichnungen.
+
+== Prüfungen
+
+[cols="3,2,4", options="header"]
+|===
+| Prüfung | Abstand | Umfang
+
+| Bremsprobe | vor jeder Fahrt | alle Räder blockieren beim Loslassen
+| Sichtprüfung der Strecke | alle {pruefung-sicht-bp} Tage | Schienen, Klemmen, Bettung, Lichtraum
+| Spurweite und Gleislage | alle {pruefung-spurweite} Tage | Bögen, Stöße und Übergänge zuerst
+| Fahrzeuge | alle {pruefung-spurweite} Tage | Räder, Lager, Kupplung, Schläuche, Zangen
+| Schwellen | alle {pruefung-schwellen} Tage | Risse, Fäulnis, fester Sitz der Klemmen
+| Bremsversuche nach <<bremse>> | jährlich und nach Änderungen | mit Aufzeichnung
+|===
+
+_Reifegrad: Arbeitswert_
+
+Nach Unwetter, Entgleisung oder Erdarbeiten am Gleis MUSS der betroffene Abschnitt vor der nächsten Fahrt geprüft werden.
+
+== Messverfahren
+
+// TODO(#68): Spurlehre und Messblatt ausarbeiten
+* Spurweite mit einer festen Lehre für den kleinsten und den größten zulässigen Wert
+* Gleislage mit Wasserwaage und Richtlatte
+* Zugkraft und Bremsweg mit Federwaage und Maßband
+
+[#verschleissgrenzen]
+== Verschleißgrenzen
+
+// TODO(#69): Grenzmaße für Schienenkopf, Rad, Spurkranz und Bremsbelag festlegen
+[cols="3,3", options="header"]
+|===
+| Bauteil | Grenze
+
+| Spurkranz | höchstens {spurkranz-hoehe-max} mm hoch, Mindestdicke offen
+| Schienenkopf | offen
+| Rad | mindestens {min-raddurchmesser} mm Durchmesser
+| Bremsbelag | offen
+|===
+
+== Aufzeichnungen
+
+// TODO(#70): Vorlage für das Prüfprotokoll erstellen
+Aufgeschrieben werden Datum, Abschnitt oder Fahrzeug, Messwerte, Ergebnis, Mängel und wer geprüft hat. Bremsversuche und Belastungsproben enthalten zusätzlich Beladung, Zustand der Schiene, Geschwindigkeit und Bremsweg.
+
+== Maßnahmen bei Abweichungen
+
+// TODO(#71): Fristen für die Instandsetzung festlegen
+[cols="3,4", options="header"]
+|===
+| Befund | Maßnahme
+
+| Bremse öffnet oder schließt nicht sicher | Fahrzeug sofort außer Betrieb
+| Spurweite außerhalb der Toleranz | Abschnitt sperren
+| Riss in Schiene, Rad, Achse oder Kupplung | sperren und ersetzen
+| Gleislage unruhig, Spurweite in Ordnung | höchstens {v3-max} km/h bis zur Instandsetzung
+|===
+
+_Reifegrad: Arbeitswert_

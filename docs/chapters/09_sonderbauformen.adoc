@@ -1,0 +1,66 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+= Sonderbauformen
+
+[abstract]
+Dieses Kapitel behandelt bündige Gleise, Gleisabschlüsse, umlegbare Gleise, Hebebühnen, Weichen und Kreuzungen.
+
+[#rillengleis]
+== Bündiges Gleis mit Rille
+
+In Beton eingelassene Gleise liegen bündig mit dem Boden wie bei einer Straßenbahn. Offen bleibt nur die Rille für den Spurkranz.
+
+* Die Rille MUSS tiefer sein als der abgenutzte Spurkranz und so schmal wie möglich.
+* Die Rille MUSS entwässert und gereinigt werden können.
+* Die Lage künftiger Weichen wird vor dem Betonieren festgelegt.
+
+_Offen: Breite und Tiefe der Rille._
+
+== Gleisabschluss
+
+Jedes Gleisende MUSS einen Prellbock haben. Er MUSS einen mit {v3-max} km/h anrollenden, voll beladenen Zug aufhalten. Vor dem Prellbock liegt das Gleis eben.
+
+== Umlegbare Gleise
+
+// TODO(#73): Joche, Verbindung und einfache Bettung für umlegbare Gleise festlegen
+Umlegbare Gleise liegen für begrenzte Zeit, zum Beispiel für eine Baustelle. Sie sind Teil des Systems und keine Behelfslösung.
+
+* Schwellen aus Holz, alle Stöße verschraubt
+* Zulässig bis {neigung-normal} % Längsneigung und {v3-max} km/h
+* Spurweite, Radien und Befestigung wie bei festen Gleisen
+
+_Reifegrad: Arbeitswert_ +
+_Offen: Länge und Gewicht der Joche, Bettung._
+
+== Hebebühne
+
+Eine Hebebühne KANN zwei Gleishöhen verbinden.
+
+* Nur für Güter. Eine Mitfahrt von Personen ist unzulässig.
+* In der unteren Lage liegt sie bündig im Boden.
+* Der Zug DARF nur auffahren und abfahren, wenn die Bühne verriegelt ist.
+* Offene Gleisenden an der oberen Lage MÜSSEN gesperrt sein, solange die Bühne nicht dort steht.
+* Fällt der Antrieb oder ein Tragmittel aus, MUSS die Bühne stehen bleiben.
+* Bewegt wird sie nur bei Sicht auf die ganze Bühne und nur, solange der Bediener die Taste hält.
+
+_Reifegrad: Arbeitswert. Bauart, Tragkraft und Führung sind offen._
+
+== Weichen
+
+// TODO(#51): Weichenradius und Baulänge festlegen
+// TODO(#52): Herzstück und Zunge festlegen
+// TODO(#50): Geschwindigkeit in Weichen festlegen
+Weichen sind noch nicht ausgearbeitet. Bis dahin gilt für jede vorgesehene Weichenstelle:
+
+* etwa 4 m gerades, ebenes Gleis ohne Mittelschiene
+* an beiden Enden verschraubte Stöße
+* Unterbau gleich in der Breite der späteren Weiche, mit Leerrohr
+
+_Reifegrad: Arbeitswert_
+
+== Kreuzungen
+
+// TODO(#53): Kreuzungen bei Bedarf ausarbeiten
+_Offen: derzeit nicht vorgesehen._

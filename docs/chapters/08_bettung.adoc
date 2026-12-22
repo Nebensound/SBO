@@ -1,0 +1,61 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+= Bettung und Untergrund
+
+[abstract]
+Dieses Kapitel definiert Aufbau, Entwässerung, Untergrund und zulässige Setzungen.
+
+== Anforderung
+
+Die Bettung verteilt Lasten, führt Wasser ab, gleicht Setzungen aus und erlaubt das Nachrichten des Gleises. Sie MUSS:
+
+* dauerhaft entwässern
+* formstabil bleiben
+* Setzungen gleichmäßig aufnehmen
+
+== Regelaufbau
+
+image::gleis-querschnitt.svg[Querschnitt des Gleises mit Schwelle Splitt und Vlies,width=640]
+
+[cols="1,3,3", options="header"]
+|===
+| Lage | Ausführung | Bemerkung
+
+| 1 | Gleis auf Schwellen | seitlich mit Splitt verfüllt
+| 2 | Splitt {bettung-koernung}, {bettung-dicke} dick, verdichtet | Dicke Arbeitswert
+| 3 | Vlies, etwa 150 g/m² | trennt Splitt und Boden
+| 4 | Untergrund, Oberboden abgetragen | verdichtet, mit Quergefälle
+|===
+
+_Reifegrad: Aufbau festgelegt, Dicken Arbeitswert_
+
+In der Wiese SOLLTE das Gleis so tief liegen, dass ein Mäher darüberfahren kann. Die Rille für den Spurkranz bleibt frei.
+
+== Feste Fahrbahn
+
+In Gebäuden und an Übergängen KANN das Gleis bündig in Beton liegen (siehe <<rillengleis>>). Dort sind zusätzliche Maßnahmen zur Entwässerung nötig.
+
+== Untergrund
+
+Der Untergrund MUSS gleichmäßig tragfähig und verdichtet sein. Unverdichteter oder wechselnder Boden ist unzulässig. Reicht die Tragfähigkeit nicht, MUSS der Boden verbessert werden, zum Beispiel durch Austausch oder eine Tragschicht.
+
+Wurzeln im Bereich der Bettung werden umgangen oder überbrückt, nicht abgedeckt.
+
+== Setzungen und Gleislage
+
+Setzungen sind zulässig, solange sie gleichmäßig auftreten, die Spurweite nicht beeinträchtigen und keine zusätzlichen Kräfte erzeugen. Unterschiede zwischen beiden Schienen sind möglichst klein zu halten.
+
+// TODO(#48): Grenzwerte für Höhenfehler, Querneigung und Verwindung festlegen
+_Offen: Grenzwerte für Höhenfehler, Querneigung und Verwindung._
+
+Bei Überschreitung MUSS langsamer gefahren oder der Abschnitt gesperrt werden.
+
+== Instandhaltung
+
+* Bettung nachstopfen oder nachverdichten
+* Schwellen erneuern
+* Schienen instand setzen oder austauschen
+
+NOTE: Die Streckenklasse richtet sich immer nach dem schwächsten Teil von Ober- und Unterbau.

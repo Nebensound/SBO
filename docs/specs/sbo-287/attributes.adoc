@@ -1,96 +1,109 @@
-// SBO-287 Parameter-Attribute
-// Diese Datei definiert alle spurweitenspezifischen Zahlenwerte für 287 mm Spurweite
+// Zahlenwerte der SBO-287. Alle Kapitel lesen ihre Grenzwerte von hier.
+// Kennzeichen am Zeilenende der Gruppe: F = festgelegt, A = Arbeitswert
 
-// === Versions-Information ===
-:spec-version: 0.1.1
-:spec-revdate: 2025-12-28
-:spec-status: Draft
+// === Fassung ===
+:spec-version: 0.2.0
+:spec-revdate: 2026-12-22
+:spec-status: Entwurf
 
-// === Spurweite ===
+// === Sicherheiten (A) ===
+:sicherheit-tragend: 2
+:ungleichverteilungsfaktor: 1,4
+:schwerpunkt-hoehe: 0,45
+
+// === Spurweite in mm (Nennmaß F, Toleranzen A) ===
 :spurweite: 287
 :spurweite-min: 285
-:spurweite-max: 290
-:spurweite-max-v1: 288
+:spurweite-max: 289
+:spurweite-bogen-min: 287
+:spurweite-bogen-max: 291
+:spurweite-messhoehe: 3
 
-// === Lastklasse L3 (leicht) ===
+// === Radien in m, Achsstand in mm (Strecke F, sonst A) ===
+:radius-strecke: 6
+:radius-rangieren: 4
+:achsstand-max: 600
+
+// === Lichtraum in mm (A) ===
+:fahrzeug-breite: 600
+:lichtraum-breite: 700
+:lichtraum-hoehe-gueter: 900
+:lichtraum-hoehe-person: 1250
+
+// === Längsneigung in Prozent (F, Personenverkehr A) ===
+:neigung-normal: 5
+:neigung-mittelschiene: 10
+:bp-gefaelle-dauer: 3
+:bp-gefaelle-kurve: 2
+
+// === Haftwerte (A) ===
+:mu-ideal: 0,25
+:mu-anfahren: 0,12
+:mu-bremsen: 0,10
+:mu-extrem: 0,08
+:mu-laub: 0,05
+
+// === Lastklassen (A) ===
 :l3-radlast-max: 150 kg
 :l3-achslast-max: 300 kg
 :l3-radlast-single: 250 kg
-
-// === Lastklasse L2 (mittel) ===
 :l2-radlast-max: 250 kg
 :l2-achslast-max: 500 kg
 :l2-radlast-single: 400 kg
-
-// === Lastklasse L1 (schwer) ===
 :l1-radlast-max: 400 kg
 :l1-achslast-max: 800 kg
 :l1-radlast-single: 600 kg
 
-// === Lastverteilung ===
-:ungleichverteilungsfaktor: 1.4
-
-// === Geschwindigkeitsklassen ===
+// === Geschwindigkeitsklassen in km/h und Dynamikfaktor (A) ===
 :v3-max: 5
-:v3-phi: 1.10
+:v3-phi: 1,10
 :v2-max: 15
-:v2-phi: 1.25
+:v2-phi: 1,25
 :v1-max: 30
-:v1-phi: 1.50
+:v1-phi: 1,50
 
-// === Mindestradien (mm) ===
-// Achsstand bis 400 mm
-:radius-400-v3: 3000
-:radius-400-v2: 4000
-:radius-400-v1: 6000
-// Achsstand bis 600 mm
-:radius-600-v3: 4000
-:radius-600-v2: 5500
-:radius-600-v1: 8000
-// Achsstand bis 800 mm
-:radius-800-v3: 5000
-:radius-800-v2: 7000
-:radius-800-v1: 10000
+// === Schiene (F) ===
+:schiene-profil: T-Stahl 25 × 25 × 3,5 mm
+:schiene-kopf: Flachstahl 12 × 5 mm
+:schiene-werkstoff: Baustahl S235
+:schiene-hoehe: 30
+:schiene-masse: 1,75
+:mittelschiene-aufstaenderung: 40
 
-// === Überhöhung (mm) ===
-:ueberhoehung-bg-max: 10
-:ueberhoehung-bp-max: 0
+// === Schwellen und Bettung in mm (F, Höchstabstand und Befestigungshöhe A) ===
+:schwelle-laenge: 500
+:schwellenabstand: 225
+:schwellenabstand-max-l2: 300
+:befestigung-hoehe-max: 18
+:bettung-koernung: 8/16
+:bettung-dicke: 5 bis 10 cm
 
-// === Längsneigung (Promille) ===
-// Güterverkehr
-:bg-gefaelle-dauer: 50
-:bg-gefaelle-kurz: 80
-:bg-gefaelle-kurve: 30
-// Personenverkehr
-:bp-gefaelle-dauer: 30
-:bp-gefaelle-kurz: 50
-:bp-gefaelle-kurve: 20
-
-// === Haftreibung ===
-:mu-ideal: 0.25
-:mu-design: 0.12
-:mu-extrem: 0.08
-
-// === Bremsen ===
-// Güterverkehr
-:bg-brems-verzoegerung: 0.5
-:bg-bremsweg-v2: 15
-// Personenverkehr
-:bp-brems-verzoegerung: 0.8
-:bp-bremsweg-v2: 10
-
-// === Fahrzeuge ===
-:min-achsen: 2
-:min-raddurchmesser: 80
+// === Räder in mm (A) ===
+:rad-lore: 150
+:rad-lok: 180
+:min-raddurchmesser: 140
 :spurkranz-hoehe-min: 6
 :spurkranz-hoehe-max: 8
 
-// === Oberbau ===
-:schwellenabstand-max-l2: 300
-:schwellenbreite-min-l2: 60
-:schwellendicke-min: 20
+// === Fahrzeuge (Ladefläche F, sonst A) ===
+:min-achsen: 2
+:ladeflaeche-breite: 600
+:ladeflaeche-laenge: 1200
+:ladeflaeche-hoehe: 280
+:lore-laenge: 1400
+:ladehoehe-holz: 500
+:lok-masse: 700
+:kupplung-zugkraft: 4500
 
-// === Prüfintervalle (Tage) ===
+// === Bremsen und Klemmrollen (A) ===
+:bg-brems-verzoegerung: 0,5
+:bg-bremsweg-v2: 18
+:bp-brems-verzoegerung: 0,8
+:bp-bremsweg-v2: 11
+:zange-federkraft: 2500
+:klemmrolle-kraft: 3700
+
+// === Prüfabstände in Tagen (A) ===
 :pruefung-sicht-bp: 30
 :pruefung-spurweite: 90
 :pruefung-schwellen: 365

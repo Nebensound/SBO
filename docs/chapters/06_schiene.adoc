@@ -1,0 +1,98 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+= Schiene
+
+[abstract]
+Dieses Kapitel definiert Profil, Schienenkopf, Werkstoff, Herstellung, Stöße und Tragfähigkeit der Fahrschiene.
+
+== Anforderung
+
+Schienen führen die Fahrzeuge, übertragen die Radlasten auf die Schwellen und nehmen Quer- und Längskräfte auf. Sie MÜSSEN dauerhaft im Freien liegen können und in Handarbeit herstellbar sein.
+
+== Profil
+
+Es gibt nur *ein* Schienenprofil für alle Strecken.
+
+image::schiene-profil.svg[Querschnitt der Schiene mit Maßen,width=460]
+
+[cols="2,3", options="header"]
+|===
+| Teil | Ausführung
+
+| Fuß und Steg | {schiene-profil}, warmgewalzt, Flansch nach unten
+| Kopf | {schiene-kopf}, auf den Steg geschweißt
+| Werkstoff | {schiene-werkstoff}
+| Bauhöhe | {schiene-hoehe} mm
+| Masse | {schiene-masse} kg/m
+| Stangenlänge | 6 m
+|===
+
+_Reifegrad: Festgelegt_
+
+// TODO(#49): Form des Schienenkopfs und Schienenneigung zusammen mit dem Radprofil festlegen
+_Offen: Rundung der Kopfkanten und ob die Schiene gerade oder mit 1:40 nach innen geneigt steht. Beides hängt am Radprofil in <<raeder>>._
+
+Nichtmetallische Schienen sind unzulässig.
+
+== Schweißnaht
+
+* Der Kopf wird beidseitig in einer Vorrichtung angeschweißt, abschnittsweise und abwechselnd, damit sich die Schiene wenig verzieht.
+* Lauffläche und Innenkante MÜSSEN frei von Spritzern, Kerben und Nahtüberhöhung sein.
+* Verzug wird vor dem Verlegen gerichtet.
+
+_Offen: Nahtdicke, Nahtlänge und Abstände. Sie werden an Probestücken durch Biegen bis zum Versagen bestimmt._
+
+== Oberfläche
+
+Die Schiene bleibt blank und rostet an der Oberfläche. Ein Anstrich mit Leinöl ist möglich, nicht auf der Lauffläche. Feuerverzinken entfällt wegen Verzug und Kosten. +
+_Reifegrad: Arbeitswert_
+
+== Schienenstoß
+
+* Stöße MÜSSEN Kopf und Innenkante ohne Versatz verbinden.
+* An künftigen Weichen und an umlegbaren Gleisen MÜSSEN Stöße verschraubt sein.
+
+_Offen: Lasche, Spalt für die Wärmedehnung und ob die übrigen Stöße geschweißt werden._
+
+NOTE: Stahl dehnt sich je 10 K und 6 m Länge um etwa 0,7 mm.
+
+== Tragfähigkeit
+
+Der Nachweis betrachtet die senkrechte Biegung zwischen zwei Schwellen mit der einzelnen Radüberlast.
+
+[cols="3,2", options="header"]
+|===
+| Kennwert | Wert
+
+| Querschnittsfläche | 223 mm²
+| Trägheitsmoment | 26 900 mm⁴
+| kleinstes Widerstandsmoment | 1 575 mm³
+| Streckgrenze S235 | 235 N/mm²
+|===
+
+[cols="2,2,3,3", options="header"]
+|===
+| Lastklasse | Einzelne Radlast | Sicherheit bei 225 mm | Sicherheit bei 300 mm
+
+| L3 | {l3-radlast-single} | 2,7 bis 3,9 | 2,0 bis 2,9
+| L2 | {l2-radlast-single} | 1,7 bis 2,5 | 1,3 bis 1,8
+| L1 | {l1-radlast-single} | 1,1 bis 1,6 | 0,8 bis 1,2
+|===
+
+Der kleinere Wert gilt für ein Schienenstück, das nur auf zwei Schwellen liegt, der größere für die durchlaufende Schiene.
+
+Daraus folgt:
+
+* L2 ist mit {schwellenabstand} mm Schwellenabstand nachweisbar, wenn die Schiene durchläuft.
+* Am Stoß wirkt die Schiene wie ein einzelnes Stück. Dort MUSS der Schwellenabstand kleiner sein oder die Lasche mittragen.
+* L1 ist mit diesem Profil nur mit engeren Schwellen möglich.
+
+_Reifegrad: Überschlag. Nicht enthalten sind Seitenkräfte, Verschleiß und die Schweißnaht. Eine Belastungsprobe am Testgleis ist erforderlich._
+
+== Verschleiß
+
+Schienen gelten als verschlissen, wenn die Profilhöhe wesentlich verringert ist, der Kopf seitlich so abgenutzt ist, dass die Spurführung leidet, oder Risse, Ausbrüche und bleibende Verformungen sichtbar sind.
+
+Verschlissene Schienen MÜSSEN instand gesetzt oder ersetzt werden. Die Grenzmaße stehen in <<verschleissgrenzen>>.

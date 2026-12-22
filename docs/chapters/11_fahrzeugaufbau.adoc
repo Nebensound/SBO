@@ -1,0 +1,71 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+= Fahrgestell, Aufbauten und Kupplung
+
+[abstract]
+Dieses Kapitel definiert das Einheitsfahrgestell, die Loren, die Standsicherheit und die Kupplung.
+
+== Einheitsfahrgestell
+
+Alle Fahrzeuge bauen auf demselben Fahrgestell auf. Die Zahl der Achsen beträgt mindestens {min-achsen}.
+
+[cols="3,2,2", options="header"]
+|===
+| Maß | Wert | Reifegrad
+
+| Ladefläche | {ladeflaeche-breite} × {ladeflaeche-laenge} mm | festgelegt
+| Länge über Kupplung | {lore-laenge} mm | Arbeitswert
+| Fester Achsstand | {achsstand-max} mm | Arbeitswert
+| Ladefläche über SO | etwa {ladeflaeche-hoehe} mm | Arbeitswert
+|===
+
+Die Ladefläche nimmt drei Euroboxen mit 600 × 400 mm quer auf.
+
+* Wagen MÜSSEN in beide Richtungen einsetzbar sein.
+* Räder, Bremsteile und Zangen MÜSSEN gegen Hineingreifen abgedeckt sein.
+
+== Loren
+
+// TODO(#44): Aufbauten für Langgut und Paletten ausarbeiten
+Flachwagen:: Mit Rungentaschen für Rungen, Stirnwände und Kistensicherung. Transportiert Kisten, Steine und quer gestapeltes Holz.
+Kipplore:: Mulde mit 150 bis 200 Litern, kippt nach beiden Seiten. Beim Kippen MUSS das Fahrgestell abgestützt oder an der Schiene gehalten sein.
+
+_Reifegrad: Arbeitswert_
+
+== Ladung
+
+* Ladung MUSS gegen Verrutschen gesichert sein und DARF seitlich nicht überstehen.
+* Holz DARF höchstens {ladehoehe-holz} mm hoch über der Ladefläche gestapelt werden.
+* Schwere Güter liegen unten und mittig.
+
+== Schwerpunkt und Standsicherheit
+
+Die Spur ist schmal im Verhältnis zur Ladehöhe. Deshalb MUSS der Schwerpunkt jedes beladenen Fahrzeugs bekannt sein.
+
+[stem]
+++++
+tan(alpha_"kipp") = b / h
+++++
+
+Mit der halben Stützweite stem:[b] = 0,1435 m und einer Schwerpunkthöhe von {schwerpunkt-hoehe} m kippt ein Fahrzeug bei etwa 17° Querneigung. Die Folgen für die Geschwindigkeit stehen in <<bogengeschwindigkeit>>.
+
+// TODO(#41): Schwerpunkt der gebauten Fahrzeuge messen, Kippversuch durchführen
+Vor der ersten Nutzung MUSS ein Kippversuch mit größter Ladehöhe durchgeführt werden.
+
+== Kupplung
+
+=== Anforderung
+
+* Die Kupplung überträgt Zug- und Druckkräfte ohne seitliche Puffer.
+* Sie MUSS sich ohne Hineingreifen zwischen die Fahrzeuge schließen und lösen lassen.
+* Sie MUSS mindestens *{kupplung-zugkraft} N* Zugkraft aushalten. Das ist das {sicherheit-tragend}-Fache der Zugkraft auf {neigung-mittelschiene} %.
+
+=== Bauart
+
+Klauenkupplung nach amerikanischem Vorbild, drehbar am Fahrgestell gelagert. +
+_Reifegrad: Arbeitswert_
+
+// TODO(#43): Höhe, Ausschlag und Baumaße der Kupplung nach dem Musterpaar festlegen
+_Offen: Höhe über SO, seitlicher Ausschlag im Bogen und Baumaße. Grundlage wird ein gekauftes Musterpaar._

@@ -4,14 +4,14 @@
 
 ## Was ist SBO?
 
-SBO ist ein privates, offenes Engineering-Ordnungswerk für Schmalspur-Bahnen (Garten- und Parkbahnen). Es definiert:
+SBO ist eine private, offene technische Spezifikation für eine Schmalspurbahn mit **287 mm** Spurweite, also Normalspur im Maßstab 1:5. Sie fasst in einem Dokument zusammen:
 
-* **Klassensysteme** für Last, Geschwindigkeit und Betriebsart
-* **Technische Anforderungen** an Gleisbau, Fahrzeuge und Betrieb
-* **Berechnungsmethoden** für Lastannahmen, Trassierung und Bremsen
-* **Sicherheitsrichtlinien** für Güter- und Personenverkehr
+* **Grundlagen:** Begriffe, Klassen, Lasten und Sicherheiten
+* **Strecke:** Spurweite, Bögen, Steigung, Schiene, Schwellen und Bettung
+* **Fahrzeuge:** Räder, Fahrgestell, Bremse und Lokomotive
+* **Betrieb und Prüfung:** Bedienung, Prüfungen und Verschleißgrenzen
 
-Das Ordnungswerk ist modular aufgebaut: Jede Spurweite hat ihre eigene Spezifikation mit konkreten Grenzwerten (z. B. SBO-287 für 287 mm Spurweite).
+Jede technische Angabe trägt einen Reifegrad: festgelegt, Arbeitswert oder offen.
 
 ## 📖 Dokumentation
 
@@ -19,7 +19,6 @@ Die vollständige, aktuelle Dokumentation finden Sie hier:
 
 ### **→ [nebensound.github.io/SBO](https://nebensound.github.io/SBO/)**
 
-Dort sind alle verfügbaren Spezifikationen aufgeführt.
 
 ## 📦 Downloads
 
@@ -27,12 +26,7 @@ PDF-Versionen der Spezifikationen können Sie bei den [Releases](../../releases)
 
 ## 📋 Versionierung
 
-Das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/). Änderungen werden in den Appendices der jeweiligen Dokumente dokumentiert:
-
-* **Core-Änderungen**: [sbo-core.adoc](docs/core/sbo-core.adoc) Appendix
-* **Spec-Änderungen**: Appendix der jeweiligen Spurweiten-Spec (z.B. [sbo-287.adoc](docs/specs/sbo-287/sbo-287.adoc))
-
-Für Informationen zum Release-Prozess siehe [RELEASING.md](RELEASING.md).
+Das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/). Änderungen stehen in der Änderungshistorie im Anhang des Dokuments.
 
 ## 🏗️ Für Entwickler
 
@@ -40,10 +34,11 @@ Dieses Repository enthält die AsciiDoc-Quelldateien. Die Struktur:
 
 ```
 docs/
-├── core/           # Inhaltliche Kapitel (ohne Zahlenwerte)
-└── specs/          # Spurweitenspezifische Parameter
-    ├── sbo-287/    # 287 mm Spurweite
-    └── ...         # Weitere Spurweiten
+├── chapters/              # Kapitel 1 bis 16 und Anhänge
+└── specs/sbo-287/
+    ├── sbo-287.adoc       # Hauptdatei, bindet alle Kapitel ein
+    ├── attributes.adoc    # alle Zahlenwerte
+    └── images/            # Zeichnungen als SVG
 ```
 
 ### Lokal bauen
@@ -63,5 +58,5 @@ asciidoctor-pdf docs/specs/sbo-287/sbo-287.adoc -o sbo-287.pdf
 
 ## ⚖️ Rechtliches
 
-Privates Ordnungswerk ohne rechtliche Bindung. Nutzung auf eigenes Risiko. Keine Gewährleistung, keine Haftung.
+Private technische Spezifikation ohne rechtliche Bindung. Nutzung auf eigenes Risiko. Keine Gewährleistung, keine Haftung.
 

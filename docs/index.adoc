@@ -1,4 +1,4 @@
-= SBO – Schmalspur-Bahn-Ordnungswerk
+= SBO – Schmalspurbahn-Ordnungswerk
 :lang: de
 :doctype: article
 :toc: left
@@ -6,12 +6,10 @@
 :icons: font
 :iconfont-cdn: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css
 
-Technische Spezifikation für Planung, Bau und Betrieb von Schmalspur-Bahnen.
+Private, offene technische Spezifikation für Bau und Betrieb einer Schmalspurbahn mit 287 mm Spurweite.
+Sie enthält Grenzwerte, Bauart und Maße der Bauteile, Nachweise und Prüfungen in einem Dokument.
 
-SBO ist eine private, offene technische Spezifikation für Schmalspur-Bahnen (Garten- und Parkbahnen).
-Es definiert Klassensysteme, technische Anforderungen, Berechnungsmethoden und Sicherheitsrichtlinien.
-
-== Verfügbare Spezifikationen
+== Dokument
 
 [cols="1,2,1,1", options="header"]
 |===
@@ -19,19 +17,17 @@ Es definiert Klassensysteme, technische Anforderungen, Berechnungsmethoden und S
 
 | SBO-287
 | 287 mm
-| Draft
+| Entwurf
 | link:specs/sbo-287/sbo-287.html[HTML] / link:specs/sbo-287/sbo-287.pdf[PDF]
 |===
 
-== Aufbau der Spezifikation
+== Aufbau
 
-Diese Spezifikation ist modular aufgebaut:
-
-* `core/` – Spurweitenunabhängige Prinzipien, Definitionen und Berechnungsmethoden
-* `specs/sbo-XXX/` – Spurweitenspezifische Parameter und Grenzwerte
-
-Die Core-Kapitel werden per `include::` in die jeweilige Spurweiten-Spezifikation eingebunden.
-Endanwender lesen immer die fertige Spurweiten-Spec (z. B. SBO-287), nicht die Core-Dateien separat.
+* Teil A – Grundlagen
+* Teil B – Strecke
+* Teil C – Fahrzeuge
+* Teil D – Betrieb und Prüfung
+* Anhänge mit Werten, Beispielrechnungen, offenen Punkten und Änderungshistorie
 
 == Rechtliches
 

@@ -1,0 +1,28 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+[appendix]
+= Werte auf einen Blick
+
+[cols="4,3,2", options="header"]
+|===
+| Größe | Wert | Reifegrad
+
+| Nenn-Spurweite | {spurweite} mm | festgelegt
+| Mindestradius Strecke | {radius-strecke} m | festgelegt
+| Mindestradius Rangieren | {radius-rangieren} m | Arbeitswert
+| Längsneigung ohne / mit Mittelschiene | {neigung-normal} % / {neigung-mittelschiene} % | festgelegt
+| Schiene | {schiene-profil} mit {schiene-kopf} | festgelegt
+| Schwelle | {schwelle-laenge} mm, alle {schwellenabstand} mm | festgelegt
+| Bettung | Splitt {bettung-koernung} auf Vlies | festgelegt
+| Ladefläche | {ladeflaeche-breite} × {ladeflaeche-laenge} mm | festgelegt
+| Fester Achsstand | bis {achsstand-max} mm | Arbeitswert
+| Raddurchmesser Lore / Lokomotive | {rad-lore} mm / {rad-lok} mm | Arbeitswert
+| Lastklasse der Hauptstrecke | L2, {l2-radlast-max} je Rad | Arbeitswert
+| Haftwert Anfahren / Bremsen | {mu-anfahren} / {mu-bremsen} | Arbeitswert
+| Sicherheit tragender Teile | {sicherheit-tragend} | Arbeitswert
+| Masse der Lokomotive | {lok-masse} kg | Arbeitswert
+| Federkraft der Bremszange | {zange-federkraft} N | Arbeitswert
+| Zugkraft der Kupplung | {kupplung-zugkraft} N | Arbeitswert
+|===

@@ -2,13 +2,14 @@ ifndef::sbo-header-loaded[]
 include::../common-header.adoc[]
 endif::[]
 
-= Klassensysteme
+= Klassen für Last, Geschwindigkeit und Betriebsart
+
 [abstract]
-Dieses Kapitel definiert die Lastklassen, Geschwindigkeitsklassen und Betriebsarten, die das modulare Rückgrat dieser Spezifikation bilden.
+Dieses Kapitel definiert die Lastklassen, Geschwindigkeitsklassen und Betriebsarten, die das Rückgrat dieser Spezifikation bilden.
 
 == Übersicht
 
-Das SBO-Klassensystem ist das zentrale Rückgrat der Spezifikation. Jede Strecke und jedes Fahrzeug wird durch Kombination dreier Klassen charakterisiert:
+Jede Strecke und jedes Fahrzeug wird durch Kombination dreier Klassen charakterisiert:
 
 ----
 Streckenklasse = Lx/Vx/Bx
@@ -20,13 +21,13 @@ Beispiel: `L2/V2/BG`
 
 === Zweck und Anwendungsbereich
 
-Die Lastklassen (L) definieren die **zulässige mechanische Beanspruchung** von Gleis, Unterbau und Fahrzeugen durch <<02_begriffe.adoc#radlast,Rad>>- und <<02_begriffe.adoc#achslast,Achslasten>>.
+Die Lastklassen (L) definieren die **zulässige mechanische Beanspruchung** von Gleis, Unterbau und Fahrzeugen durch Rad- und Achslasten.
 
-Die Lastklasse ist die **zentrale Bemessungsgröße** der SBO-{spurweite}. Alle weiteren Anforderungen (Geometrie, Geschwindigkeit, Betrieb) leiten sich daraus ab oder werden dadurch begrenzt.
+Die Lastklasse ist die **zentrale Bemessungsgröße** dieser Spezifikation. Alle weiteren Anforderungen (Geometrie, Geschwindigkeit, Betrieb) leiten sich daraus ab oder werden dadurch begrenzt.
 
 === Leitgröße: Radlast
 
-Maßgebend für die Auslegung ist die <<02_begriffe.adoc#radlast,Radlast>>, nicht die Fahrzeugmasse, da:
+Maßgebend für die Auslegung ist die Radlast, nicht die Fahrzeugmasse, da:
 
 * Radlast wirkt direkt auf Schiene, Schwelle und Unterbau
 * Punktuelle Überlasten entstehen immer auf Radebene
@@ -34,15 +35,15 @@ Maßgebend für die Auslegung ist die <<02_begriffe.adoc#radlast,Radlast>>, nich
 
 === Klassifizierung
 
-Die SBO-{spurweite} definiert drei Lastklassen mit folgenden Grenzwerten:
+Diese Spezifikation definiert drei Lastklassen mit folgenden Grenzwerten:
 
-* stem:[R_"max"] – Maximale statische <<02_begriffe.adoc#radlast,Radlast>>
-* stem:[A_"max"] – Maximale statische <<02_begriffe.adoc#achslast,Achslast>>
-* stem:[R_("single max")] – Maximale Einrad-Überlast (lokale Unregelmäßigkeiten)
+* stem:[Q_"max"] – Maximale statische Radlast
+* stem:[A_"max"] – Maximale statische Achslast
+* stem:[Q_"einzel"] – Maximale Einrad-Überlast (lokale Unregelmäßigkeiten)
 
 [cols="1,2,2,2,3"]
 |===
-| Klasse | stem:[R_max] | stem:[A_max] | stem:[R_("single max")] | Typische Nutzung
+| Klasse | stem:[Q_max] | stem:[A_max] | stem:[Q_"einzel"] | Typische Nutzung
 | *L3*
 | {l3-radlast-max}
 | {l3-achslast-max}
@@ -69,6 +70,20 @@ Die Klassen sind **aufsteigend** geordnet: L1 stellt höhere Anforderungen als L
 
 Jede Strecke, jedes Fahrzeug und jeder Betriebsvorgang MUSS mindestens einer Lastklasse zugeordnet sein.
 
+=== Einordnung der Fahrzeuge
+
+[cols="2,2,2,2", options="header"]
+|===
+| Fahrzeug | Masse voll | Radlast gleichmäßig / ungleich | Klasse
+
+| Lore mit Holz | rund 270 kg | 70 / 95 kg | L3
+| Kipplore mit Sand | rund 440 kg | 110 / 154 kg | L2
+| Lokomotive | {lok-masse} kg | 175 / 245 kg | L2
+|===
+
+Die Hauptstrecke MUSS mindestens für *L2* gebaut sein. +
+_Reifegrad: Arbeitswert. Offen ist, ob L1 als Reserve erhalten bleibt._
+
 === Statische und dynamische Lasten
 
 ==== Statische Radlast
@@ -94,40 +109,40 @@ Im Betrieb treten zusätzliche Lasten auf durch:
 
 Zur Berücksichtigung dieser Effekte wird ein **geschwindigkeitsabhängiger Dynamikfaktor** stem:[phi(V)] angewendet.
 
-Grundformel zur Berechnung der <<02_begriffe.adoc#bemessungsradlast,Bemessungsradlast>>:
+Grundformel zur Berechnung der Bemessungsradlast:
 
 [stem]
 ++++
-R_"bem" = R_"stat" * phi(V)
+Q_"dyn" = Q_"stat" * phi(V)
 ++++
 
 Dabei ist:
 
-* stem:[R_"bem"] die Bemessungsradlast (dynamisch)
-* stem:[R_"stat"] die statische Radlast
+* stem:[Q_"dyn"] die Bemessungsradlast (dynamisch)
+* stem:[Q_"stat"] die statische Radlast
 * stem:[phi(V)] der geschwindigkeitsabhängige Dynamikfaktor
 
-Die anzusetzenden Faktoren stem:[phi(V)] sind im Abschnitt <<geschwindigkeitsklassen_v,Geschwindigkeitsklassen (V)>> definiert.
+Die anzusetzenden Faktoren stem:[phi(V)] sind in <<geschwindigkeitsklassen>> definiert.
 
 ==== Einrad-Überlast (Unregelmäßigkeiten)
 
 Eine Einrad-Überlast ist eine **kurzzeitige, lokale** Überhöhung der Radlast auf *einem* Rad infolge betrieblicher Unregelmäßigkeiten (z. B. lokale Setzung, Stein/Schmutz, Schienenstoß, Verdichtungsunterschiede).
 
-Für lokale Nachweise (Schiene, Schwelle, Unterbau) MUSS die anzusetzende Radlast stem:[R_"lok"] wie folgt bestimmt werden:
+Für lokale Nachweise (Schiene, Schwelle, Unterbau) MUSS die anzusetzende Radlast stem:[Q_"lokal"] wie folgt bestimmt werden:
 
 [stem]
 ++++
-R_"lok" = max(R_"bem", R_"single max")
+Q_"lokal" = max(Q_"dyn", Q_"einzel")
 ++++
 
 Dabei gilt:
 
-* stem:[R_"bem"] ist die Bemessungsradlast aus Dynamikfaktor (siehe Abschnitt Dynamische Zusatzlasten).
-* stem:[R_"single max"] ist die maximal zulässige Einrad-Überlast als **Einzellast** auf ein Rad.
+* stem:[Q_"dyn"] ist die Bemessungsradlast aus Dynamikfaktor (siehe Abschnitt Dynamische Zusatzlasten).
+* stem:[Q_"einzel"] ist die maximal zulässige Einrad-Überlast als **Einzellast** auf ein Rad.
 
 [IMPORTANT]
 ====
-stem:[R_"single max"] MUSS als konzentrierte Einzellast am ungünstigsten Ort angesetzt werden. Eine gleichzeitige Erhöhung der übrigen Räder derselben Achse ist NICHT anzunehmen.
+stem:[Q_"einzel"] MUSS als konzentrierte Einzellast am ungünstigsten Ort angesetzt werden. Eine gleichzeitige Erhöhung der übrigen Räder derselben Achse ist NICHT anzunehmen.
 ====
 
 === Zuordnung von Strecken und Fahrzeugen
@@ -153,7 +168,7 @@ Die Lastklasse der Strecke begrenzt:
 
 Jedes Fahrzeug ist einer Lastklasse zuzuordnen, basierend auf seiner **maximalen statischen Radlast**.
 
-Die Fahrzeug-Lastklasse DARF die Strecken-Lastklasse nicht überschreiten.
+Die Radlast des Fahrzeugs DARF die zulässige Radlast der Strecke nicht überschreiten.
 
 === Lastklassen und Betrieb
 
@@ -163,7 +178,7 @@ Die Lastklasse beeinflusst:
 * zulässige Beschleunigung und Verzögerung
 * Mindestanforderungen an Gleisqualität
 
-Für Personenverkehr gelten zusätzliche Einschränkungen, unabhängig von der Lastklasse (siehe <<betriebsart,Betriebsart BP>>).
+Für Personenverkehr gelten zusätzliche Einschränkungen, unabhängig von der Lastklasse (siehe <<betriebsarten>>).
 
 === Grundsatz
 
@@ -174,6 +189,7 @@ Die Lastklasse ist nicht verhandelbar im Betrieb.
 Wenn Zweifel bestehen, ist stets die **höhere Lastklasse** oder eine **niedrigere Geschwindigkeit** anzusetzen.
 ====
 
+[#geschwindigkeitsklassen]
 == Geschwindigkeitsklassen (V)
 
 === Zweck
@@ -186,7 +202,7 @@ Eine niedrigere Lastklasse DARF NICHT als Begründung für eine höhere Geschwin
 === Grundsatz
 
 Die zulässige Geschwindigkeit ist eine abgeleitete Betriebsgrenze.
-Sie MUSS als Minimum mehrerer Begrenzungen bestimmt werden (siehe <<streckenklassifizierung,Streckenklassifizierung>>).
+Sie MUSS als Minimum mehrerer Begrenzungen bestimmt werden (siehe <<streckenklassifizierung>>).
 
 `V_zulässig` MUSS als kleinster der folgenden Grenzwerte festgelegt werden:
 
@@ -242,7 +258,7 @@ Typische Anwendung:
 
 * regulärer Güterverkehr
 * Arbeits- und Transportfahrten
-* Standardbetrieb der SBO-{spurweite}
+* Standardbetrieb
 
 Eigenschaften:
 
@@ -251,9 +267,10 @@ Eigenschaften:
 ** Gleislage
 ** Radien
 ** Unterbau
-* begrenzte Eignung für Personenverkehr (siehe Klasse P)
+* begrenzte Eignung für Personenverkehr (siehe <<personenverkehr>>)
 
-V2 stellt die *Regel-Geschwindigkeitsklasse* der SBO-{spurweite} dar.
+V2 stellt die *Regel-Geschwindigkeitsklasse* dar.
+
 ==== *V1* (Schnellbetrieb)
 * maximale Geschwindigkeit: *≤ {v1-max} km/h*
 
@@ -275,6 +292,9 @@ Eigenschaften:
 
 V1 ist nicht automatisch zulässig und erfordert eine
 bewusste Festlegung und Nachweis der Eignung des Streckenabschnitts.
+
+Eine Anwendung von V1 ist derzeit nicht vorgesehen. +
+_Reifegrad: Offen, ob die Klasse entfällt._
 
 === Auswirkungen höherer Geschwindigkeit
 
@@ -307,6 +327,7 @@ anzusetzen:
 | {v1-phi}
 |===
 
+[#betriebsarten]
 == Betriebsarten (B)
 
 === Zweck
@@ -355,6 +376,7 @@ Bei Personenverkehr gelten strengere Anforderungen:
 * Definierte Freigabeprozesse
 * Regelmäßige Prüfungen
 
+[#streckenklassifizierung]
 == Streckenklassifizierung
 
 === Definition
@@ -374,33 +396,17 @@ Diese Klassifizierung definiert:
 
 === Fahrzeugzulassung
 
-Ein Fahrzeug ist zulässig, wenn:
+Ein Fahrzeug DARF einen Streckenabschnitt nur befahren, wenn alle drei Bedingungen erfüllt sind:
 
-[stem]
-++++
-L_"Fzg" <= L_"Strecke" and V_"Fzg" <= V_"Strecke" and B_"Fzg" <= B_"Strecke"
-++++
-
-Dabei gilt:
-
-* stem:[L_"Fzg"], stem:[V_"Fzg"], stem:[B_"Fzg"] sind die Klassen des Fahrzeugs.
-* stem:[L_"Strecke"], stem:[V_"Strecke"], stem:[B_"Strecke"] sind die Klassen des Streckenabschnitts.
-
-Ordnungsrelation:
-
-* Für Lastklassen gilt: L1 ist restriktiver als L2, L2 restriktiver als L3.
-* Für Geschwindigkeitsklassen gilt: V1 ist restriktiver als V2, V2 restriktiver als V3.
-* Für Betriebsarten gilt: BP ist restriktiver als BA, BA restriktiver als BG.
-
-Ein Fahrzeug ist nur zulässig, wenn es in allen drei Dimensionen die Anforderungen der Strecke erfüllt.
+* Last: Die Radlasten des Fahrzeugs liegen innerhalb der Lastklasse der Strecke.
+* Geschwindigkeit: Das Fahrzeug fährt höchstens so schnell, wie Strecke und eigene Bauart zulassen.
+* Betriebsart: Strecke und Fahrzeug sind beide für die vorgesehene Betriebsart geeignet.
 
 === Verschärfung
 
 Eine Strecke KANN abschnittsweise verschärft werden (z. B. Kurve, Gefälle, Bauwerk).
 
-Die zulässige Geschwindigkeit ergibt sich immer aus:
-
-`V_zulässig` MUSS nach dem Grundsatz in Abschnitt "Geschwindigkeitsklassen (V)" bestimmt werden.
+Die zulässige Geschwindigkeit MUSS nach <<geschwindigkeitsklassen>> bestimmt werden.
 
 == Anwendung
 

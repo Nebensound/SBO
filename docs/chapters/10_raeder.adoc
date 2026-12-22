@@ -1,0 +1,42 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+[#raeder]
+= Räder und Achsen
+
+[abstract]
+Dieses Kapitel definiert Räder, Spurkranz, Radsätze und Lager.
+
+== Anforderung
+
+Räder tragen und führen das Fahrzeug. Räder und Achse MÜSSEN drehfest verbunden sein, weil die Bremse auf die Achse wirkt.
+
+== Räder
+
+[cols="3,2,2", options="header"]
+|===
+| Maß | Loren | Lokomotive
+
+| Laufkreisdurchmesser | etwa {rad-lore} mm | etwa {rad-lok} mm
+| Kleinster zulässiger Durchmesser | {min-raddurchmesser} mm | {min-raddurchmesser} mm
+| Höhe des Spurkranzes | {spurkranz-hoehe-min} bis {spurkranz-hoehe-max} mm | {spurkranz-hoehe-min} bis {spurkranz-hoehe-max} mm
+|===
+
+* Räder werden aus Stahlscheiben gedreht, zunächst einteilig.
+* Ein warm aufgezogener Radreifen bleibt als zweite Bauart möglich.
+* Räder einer Achse MÜSSEN denselben Durchmesser haben.
+
+_Reifegrad: Herstellung festgelegt, Durchmesser Arbeitswert_
+
+// TODO(#40): Radprofil, Radbreite, Abstand der Radinnenseiten und Rundlauf festlegen
+_Offen: Radprofil. Dazu gehören Neigung der Lauffläche, Übergang zum Spurkranz, Radbreite, Abstand der Radinnenseiten, Rundlauf und Werkstoff._
+
+IMPORTANT: Radprofil, Schienenkopf, Spurweite und Rille sind ein System. Sie MÜSSEN gemeinsam festgelegt und am Testgleis erprobt werden, bevor in Serie gefertigt wird.
+
+== Radsätze und Lager
+
+* Alle Fahrzeuge verwenden denselben Aufbau aus Achse, Lagern und Bremse.
+* Der Durchmesser der Achse liegt bei 25 bis 30 mm. +
+_Reifegrad: Arbeitswert, Nachweis mit der einzelnen Radüberlast erforderlich_
+* Lager MÜSSEN gegen Wasser und Schmutz abgedichtet und von außen tauschbar sein.

@@ -1,0 +1,56 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+= Lokomotive
+
+[abstract]
+Dieses Kapitel definiert Triebkopf, Antrieb, Ballast und den Antrieb über die Mittelschiene.
+
+== Ausbaustufen
+
+. *Triebkopf:* rollendes Fahrgestell mit Druckbehälter und Bremsventilen, ohne Antrieb
+. *Lokomotive:* Motoren, Akku, Kompressor und Ballast kommen hinzu
+. *Klemmrollen:* Antrieb über die Mittelschiene, wenn Abschnitte über {neigung-normal} % befahren werden
+
+Der Rahmen MUSS von Anfang an für die letzte Stufe ausgelegt sein. +
+_Reifegrad: Festgelegt_
+
+== Kennwerte
+
+[cols="3,3", options="header"]
+|===
+| Kennwert | Arbeitswert
+
+| Masse mit Ballast | {lok-masse} kg
+| Achsen | 2, jede mit eigenem Motor
+| Spannung | 48 V
+| Akku | etwa 5 kWh
+| Zugkraft aus Haftung, nass | rund 820 N
+|===
+
+Damit zieht die Lokomotive bei Nässe eine voll beladene Lore auf {neigung-normal} % bergauf.
+
+* Ballast besteht aus Stahl oder Beton und SOLLTE in Blöcken abnehmbar sein.
+* Bremsenergie KANN zurückgewonnen werden. Der Bremsnachweis MUSS ohne sie erfüllt sein.
+
+// TODO(#39): Motoren, Akku und Steuerung auslegen
+_Offen: Motoren, Getriebe, Akku und Steuerung._
+
+== Klemmrollen
+
+* Zwei waagerechte Rollen pressen von beiden Seiten gegen den Steg der Mittelschiene.
+* Jede Rolle hat einen eigenen Motor.
+* Die Einheit sitzt mittig zwischen den Achsen, ist seitlich verschiebbar und wird durch Federn zentriert.
+* Sensoren erkennen die Mittelschiene; die Rollen laufen vor dem Einfädeln auf Fahrgeschwindigkeit.
+* Für einen Zug mit rund 2 t auf {neigung-mittelschiene} % sind je Seite rund *{klemmrolle-kraft} N* Anpresskraft nötig, bei einem Reibwert von 0,3.
+
+_Reifegrad: Prinzip festgelegt, Kräfte Überschlag_
+
+== Schienenreinigung
+
+* Vor dem ersten Rad sitzt eine Bürste.
+* Bündige Rillen werden mit Druckluft ausgeblasen.
+* Der Luftverbrauch DARF den Druck der Bremse nicht unter den Lösedruck senken.
+
+_Reifegrad: Prinzip festgelegt_

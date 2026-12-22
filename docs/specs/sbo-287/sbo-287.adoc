@@ -1,381 +1,64 @@
-= SBO-287 – Spezifikation für Schmalspurbahn mit Spurweite 287 mm
-
+= SBO-287 – Bau und Betrieb der Schmalspurbahn mit 287 mm Spurweite
 include::../../common-header.adoc[]
 
-// Lade Parameter für diese Spurweite
+// Zahlenwerte
 include::attributes.adoc[]
 
-[abstract]
+[preface]
 == Zusammenfassung
 
-Diese Spezifikation definiert alle technischen Anforderungen für Planung, Bau und Betrieb von Schmalspur-Bahnen der Nennspur *{spurweite} mm*.
+Diese Spezifikation beschreibt Bau und Betrieb einer Schmalspurbahn mit *{spurweite} mm* Spurweite in einem Dokument: Grenzwerte, Bauart und Maße der Bauteile, Nachweise und Prüfungen.
 
-**Version:** {spec-version} | **Status:** {spec-status} | **Stand:** {spec-revdate}
+*Fassung:* {spec-version} | *Status:* {spec-status} | *Stand:* {spec-revdate}
 
-[NOTE]
-====
-Analoge Spezifikationen existieren für andere Spurweiten. Eine Übersicht aller verfügbaren SBO-Spezifikationen finden Sie unter: https://nebensound.github.io/SBO/
-====
+Jede technische Angabe trägt einen Reifegrad: _festgelegt_, _Arbeitswert_ oder _offen_. Eine Liste der offenen Punkte steht im Anhang.
 
-// Kapitel 0: Allgemeines
-include::../../core/00_allgemeines.adoc[leveloffset=+1]
+= Teil A – Grundlagen
 
-// Kapitel 1: Systemannahmen
-include::../../core/01_systemannahmen.adoc[leveloffset=+1]
+include::../../chapters/01_grundlagen.adoc[leveloffset=+1]
 
-// Kapitel 2: Klassensysteme
-include::../../core/02_klassensysteme.adoc[leveloffset=+1]
+include::../../chapters/02_klassen.adoc[leveloffset=+1]
 
-// Kapitel 3: Lastannahmen und Bemessung
-include::../../core/03_lastannahmen.adoc[leveloffset=+1]
+include::../../chapters/03_lasten.adoc[leveloffset=+1]
 
-// Kapitel 4: Gleisgeometrie und Trassierung
-include::../../core/04_gleisgeometrie.adoc[leveloffset=+1]
+= Teil B – Strecke
 
-// Kapitel 5: Längsneigung, Haftung und Zugkraft
-include::../../core/05_laengsneigung.adoc[leveloffset=+1]
+include::../../chapters/04_gleisgeometrie.adoc[leveloffset=+1]
 
-// Kapitel 6: Bremsen und Verzögerung
-include::../../core/06_bremsen.adoc[leveloffset=+1]
+include::../../chapters/05_steigung.adoc[leveloffset=+1]
 
-// Kapitel 7: Fahrzeuge
-include::../../core/07_fahrzeuge.adoc[leveloffset=+1]
+include::../../chapters/06_schiene.adoc[leveloffset=+1]
 
-// Kapitel 8: Oberbau und Unterbau
-include::../../core/08_oberbau.adoc[leveloffset=+1]
+include::../../chapters/07_schwellen.adoc[leveloffset=+1]
 
-// Kapitel 9: Weichen, Kreuzungen und Sonderbauformen
-include::../../core/09_weichen.adoc[leveloffset=+1]
+include::../../chapters/08_bettung.adoc[leveloffset=+1]
 
-// Kapitel 10: Betrieb
-include::../../core/10_betrieb.adoc[leveloffset=+1]
+include::../../chapters/09_sonderbauformen.adoc[leveloffset=+1]
 
-// Kapitel 11: Personenverkehr (Klasse P)
-include::../../core/11_personenverkehr.adoc[leveloffset=+1]
+= Teil C – Fahrzeuge
 
-// Kapitel 12: Prüfung, Wartung und Instandhaltung
-include::../../core/12_pruefung.adoc[leveloffset=+1]
+include::../../chapters/10_raeder.adoc[leveloffset=+1]
 
-// Kapitel 13: Sonderfälle und Abweichungen
-include::../../core/13_sonderfaelle.adoc[leveloffset=+1]
+include::../../chapters/11_fahrzeugaufbau.adoc[leveloffset=+1]
 
-[appendix]
-== Formeln und Rechenwege
+include::../../chapters/12_bremse.adoc[leveloffset=+1]
 
-Dieser Anhang enthält die Rechenansätze für die Auslegung,
-Bewertung und Klassifizierung von Strecken und Fahrzeugen der SBO-287 Normalspur.
+include::../../chapters/13_lokomotive.adoc[leveloffset=+1]
 
-=== A.1 Grundlegende Maße
+= Teil D – Betrieb und Prüfung
 
-Nenn-Spurweite:
+include::../../chapters/14_betrieb.adoc[leveloffset=+1]
 
-----
-Normalspur = 1435 mm im Maßstab 1:5
-S_0 = 287 mm
-----
+include::../../chapters/15_pruefung.adoc[leveloffset=+1]
 
-=== A.2 Lasten
+include::../../chapters/16_personenverkehr.adoc[leveloffset=+1]
 
-==== A.2.1 Statische Radlast
+= Anhänge
 
-----
-R_stat = (m_Fzg + m_Nutz) / n_Räder
-----
+include::../../chapters/90_anhang_werte.adoc[leveloffset=+1]
 
-mit:
+include::../../chapters/91_anhang_beispiele.adoc[leveloffset=+1]
 
-* m_Fzg: Fahrzeugmasse [kg]
-* m_Nutz: Nutzlast [kg]
-* n_Räder: Anzahl der Räder
+include::../../chapters/92_anhang_offene_punkte.adoc[leveloffset=+1]
 
-==== A.2.2 Dynamische Bemessungsradlast
-
-----
-R_bem = R_stat * φ(V)
-----
-
-==== A.2.3 Lokale Einrad-Überlast
-
-----
-R_lok = max(R_bem, R_single_max)
-----
-
-R_single_max ist als konzentrierte Einzellast anzusetzen.
-
-=== A.3 Geschwindigkeitsabhängige Dynamik
-
-----
-φ(V3) = 1,10
-φ(V2) = 1,25
-φ(V1) = 1,45
-----
-
-=== A.4 Mindestradius
-
-Vereinfachter Bemessungsansatz:
-
-----
-R_min = k_L * a_f * φ(V)
-----
-
-mit:
-
-* a_f: fester Achsstand [m]
-* k_L: Lastklassenfaktor
-
-Lastklassenfaktoren:
-
-----
-k_L3 = 6
-k_L2 = 8
-k_L1 = 10
-----
-
-=== A.5 Überhöhung (optional)
-
-----
-h = min(h_erf, h_max)
-----
-
-Für SBO_287 gilt:
-
-----
-h_max,V2 = 6 mm
-h_max,V1 = 10 mm
-----
-
-Überhöhung ist in V3 nicht vorgesehen.
-
-=== A.6 Verwindung
-
-----
-v = Δh / l
-----
-
-mit:
-
-* Δh: Überhöhungsänderung [mm]
-* l: Rampenlänge [m]
-
-Grenzwerte siehe Tabellenanhang.
-
-
-[appendix]
-== Tabellenübersicht der Klassen
-
-=== B.1 Spurweite und Toleranzen
-
-Dieser Anhang enthält die  Tabellenwerte für die Klassifizierung,
-Bemessung und den Betrieb von Strecken und Fahrzeugen der SBO-287 Normalspur.
-
-=== B.1 Spurweite und Toleranzen
-
-[cols="2,1,1", options="header"]
-|===
-| Bereich | min [mm] | max [mm]
-| Allgemein | 285 | 290
-| Gerade / Regelbogen | 285 | 289
-| Enge Bögen | 287 | 291
-| Übergänge | 286 | 290
-| V1 (Schnellbetrieb) | 287 | 288
-|===
-
-
----
-
-=== B.2 Lastklassen
-
-[cols="1,1,1,1,2", options="header"]
-|===
-| Klasse | R_max [kg] | A_max [kg] | R_single_max [kg] | Typische Nutzung
-| L3 | 150 | 300 | 250 | Leichte Fahrzeuge, Handbetrieb
-| L2 | 250 | 500 | 400 | Regelbetrieb, Güter, begrenzter Personenverkehr
-| L1 | 400 | 800 | 600 | Schwerbetrieb, Reserve
-|===
-[NOTE]
-====
- R_max – Maximale statische Radlast
- A_max – Maximale statische Achslast
-====
-
-[IMPORTANT]
-Die Klassen sind aufsteigend restriktiv geordnet: L1 > L2 > L3.
-
----
-
-=== B.3 Geschwindigkeitsklassen
-
-[cols="1,2,1,1", options="header"]
-|===
-| Klasse | Beschreibung | V_max [km/h] | φ
-| V3 | Rangier / Baustelle | 5 | 1.10
-| V2 | Regelbetrieb | 15 | 1.25
-| V1 | Schnellbetrieb | 30 | 1.50
-|===
-
-
----
-
-=== B.4 Mindestradien – Achsstand bis 400 mm
-
-[cols="1,1,1,1", options="header"]
-|===
-| Geschwindigkeitsklasse | V3 [mm] | V2 [mm] | V1 [mm]
-| Radius | 3000 | 4000 | 6000
-|===
-
----
-
-=== B.5 Mindestradien – Achsstand bis 600 mm
-
-[cols="1,1,1,1", options="header"]
-|===
-| Geschwindigkeitsklasse | V3 [mm] | V2 [mm] | V1 [mm]
-| Radius | 4000 | 5500 | 8000
-|===
-
----
-
-=== B.6 Mindestradien – Achsstand bis 800 mm
-
-[cols="1,1,1,1", options="header"]
-|===
-| Geschwindigkeitsklasse | V3 [mm] | V2 [mm] | V1 [mm]
-| Radius | 5000 | 7000 | 10000
-|===
-
-NOTE: Für größere Achsstände sind die Radien proportional zu erhöhen.
-
-IMPORTANT: Der größte feste Achsstand der zugelassenen Fahrzeuge ist maßgebend.
-
----
-
-=== B.7 Überhöhung
-
-[cols="2,1", options="header"]
-|===
-| Betriebsart | max Überhöhung [mm]
-| BG | 10
-| BP | 0
-|===
-
-IMPORTANT: Bei Personenverkehr (BP) ist Überhöhung unzulässig.
-
----
-
-=== B.8 Längsneigungen – Güterverkehr (BG)
-
-[cols="2,1", options="header"]
-|===
-| Situation | max Neigung [‰]
-| Dauerneigung | 50
-| Kurzzeitig | 80
-| Kurve | 30
-|===
-
----
-
-=== B.9 Längsneigungen – Personenverkehr (BP)
-
-[cols="2,1", options="header"]
-|===
-| Situation | max Neigung [‰]
-| Dauerneigung | 30
-| Kurzzeitig | 50
-| Kurve | 20
-|===
-
-IMPORTANT: In Kurven ist stets der niedrigere Grenzwert anzusetzen.
-
----
-
-=== B.10 Haftreibungsbeiwerte
-
-[cols="2,1", options="header"]
-|===
-| Zustand | μ
-| Ideal | 0.25
-| Bemessung | 0.12
-| Extrem (Nässe, Schmutz) | 0.08
-|===
-
-NOTE: Für sicherheitsrelevante Nachweise ist mindestens μ = 0.12 anzusetzen.
-
----
-
-=== B.11 Bremsparameter
-
-[cols="2,1,1", options="header"]
-|===
-| Betriebsart | Verzögerung [m/s²] | Bremsweg bei V2 [m]
-| BG | 0.5 | 15
-| BP | 0.8 | 10
-|===
-
-
----
-
-=== B.12 Fahrzeug-Mindestanforderungen
-
-[cols="2,1", options="header"]
-|===
-| Parameter | Mindestwert
-| Anzahl Achsen | 2
-| Raddurchmesser | 80 mm
-| Spurkranzhöhe min | 6 mm
-| Spurkranzhöhe max | 8 mm
-|===
-
----
-
-=== B.13 Oberbau – Mindestanforderungen (L2)
-
-[cols="2,1", options="header"]
-|===
-| Parameter | Mindestwert
-| Schwellenabstand max | 300 mm
-| Schwellenbreite min | 60 mm
-| Schwellendicke min | 20 mm
-|===
-
----
-
-=== B.14 Prüfintervalle
-
-[cols="2,1", options="header"]
-|===
-| Prüfung | Intervall [Tage]
-| Sichtprüfung (BP) | 30
-| Spurweitenprüfung | 90
-| Schwellenprüfung | 365
-|===
-
-IMPORTANT: Bei Abweichungen sind die Prüfintervalle zu verkürzen.
-
-
-[appendix]
-== Beispielrechnungen
-
-_Platzhalter für praktische Rechenbeispiele_
-
-[appendix]
-
-[appendix]
-== Änderungshistorie
-
-[cols="1,2,6"]
-|===
-| Version | Datum | Änderung
-
-| 0.1.2
-| 2026-2-1
-| Inhalt des Appendix A & Appendix B ergänzt
-
-| 0.1.1
-| 2025-12-28
-| Aktualisierung der Geschwindigkeitsklassen-Parameter (V_max, φ) und Ergänzung der Parameter-Übersicht
-
-| 0.1.0
-| 2025-12-28
-| Initiale Version mit Parametern für Lastklassen, Geschwindigkeitsklassen und Mindestradien
-|===
+include::../../chapters/93_anhang_aenderungen.adoc[leveloffset=+1]

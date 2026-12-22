@@ -1,7 +1,7 @@
 # Copilot Instructions – SBO (Schmalspurbahn-Ordnungswerk)
 
 ## Ziel
-Du unterstützt beim Schreiben einer technischen Spezifikation („Ordnungswerk") für Schmalspur-Bahnen.
+Du unterstützt beim Schreiben einer technischen Spezifikation („Ordnungswerk") für eine Schmalspurbahn mit 287 mm Spurweite.
 Der Text ist normativ: klar, prüfbar, nicht narrativ.
 
 ## Sprachstil (wichtig)
@@ -19,13 +19,14 @@ Der Text ist normativ: klar, prüfbar, nicht narrativ.
   - "Gemäß dieser Spezifikation..."
 
 ## Strukturprinzip
-- `docs/core/` enthält spurweiten-unabhängige Prinzipien, Definitionen, Methoden.
-- `docs/specs/sbo-XXX/` enthält **nur** spurweitenspezifische Parameter und Abweichungen.
-- **WICHTIG**: Core-Dateien werden per `include::` in die jeweilige Spurweiten-Spec eingebunden. Der Leser sieht immer nur die fertige SBO-287 (oder SBO-XXX), nicht Core separat. Es gibt keine separate Core-Dokumentation für Endanwender.
-- Vermeide Dopplungen:
-  - Wenn ein Inhalt in mehreren Specs gilt → in `core/` ablegen und in Specs nur verlinken.
-  - Zahlenwerte und Grenzwerte je Spec zentral in `attributes.adoc` pflegen.
-- Schreibe Core-Dateien so, dass sie im Kontext der finalen Spurweiten-Spec gelesen werden. Vermeide Formulierungen wie "siehe die Spec-Dokumentation" – der Leser IST bereits in der Spec-Dokumentation.
+- Es gibt **ein** Dokument für **eine** Spurweite: `docs/specs/sbo-287/sbo-287.adoc`. Andere Spurweiten sind derzeit nicht vorgesehen.
+- Es enthält Grenzwerte **und** Bauart: Maße, Werkstoffe, Nachweise und Prüfungen der Bauteile.
+- Die Kapitel liegen in `docs/chapters/` und werden per `include::` eingebunden.
+- Zahlenwerte und Grenzwerte zentral in `docs/specs/sbo-287/attributes.adoc` pflegen und in den Kapiteln nur referenzieren. Ausnahme: Tabellen mit gerechneten Ergebnissen.
+- Zeichnungen als SVG in `docs/specs/sbo-287/images/` ablegen.
+- Technische Abschnitte beantworten, soweit sinnvoll: Anforderung, Bauart, Nachweis, Prüfung.
+- Jede technische Angabe trägt einen Reifegrad: **Festgelegt**, **Arbeitswert** oder **Offen**.
+- Streckenführung, Termine und Kosten einer Anlage gehören nicht in dieses Dokument.
 
 ## Technische Anforderungen an Inhalte
 Wenn du Regeln vorschlägst, decke (wo sinnvoll) diese Aspekte ab:
@@ -40,7 +41,7 @@ Wenn du Regeln vorschlägst, decke (wo sinnvoll) diese Aspekte ab:
 Orientier dich an der in Deutschland geltenden EBO/BOA, aber passe an Schmalspurbahnen an.
 
 ## Formeln & Parameter
-- Formeln gehören in `core/` oder Anhang; Parameterwerte in `attributes.adoc`.
+- Formeln gehören in das passende Kapitel, Beispiele in den Anhang, Parameterwerte in `attributes.adoc`.
 - Wenn du Zahlen brauchst, frage nicht nach "Pi mal Daumen",
   sondern lege sie als Parameter mit Begründung/Quelle/Annahme ab.
 
@@ -49,15 +50,12 @@ Orientier dich an der in Deutschland geltenden EBO/BOA, aber passe an Schmalspur
 - Wenn du Tabellen nutzt: kurze Tabellen, klare Spaltennamen, Einheiten angeben.
 - Verwende eindeutige Begriffe (Glossar nutzen/verlinken).
 - Nutze AsciiDoc-Syntax für Querverweise, Includes und Attribute.
-- Ziel ist ein PDF sowie eine HTML-Dokumentation via GitHub Pagespro Spurweite und Release.
+- Ziel ist ein PDF sowie eine HTML-Dokumentation via GitHub Pages pro Release.
 
 ## Versionierung
 - Das Projekt folgt **Semantic Versioning** (MAJOR.MINOR.PATCH).
-- Alle Änderungen MÜSSEN in der Änderungshistorie-Tabelle im Appendix dokumentiert werden:
-  - Core-Änderungen → `docs/core/sbo-core.adoc` Appendix
-  - Spec-spezifische Änderungen → Appendix der jeweiligen Spec (z.B. `sbo-287.adoc`)
-- Versions-Attribute werden in `attributes.adoc` zentral verwaltet.
-- Details zum Release-Prozess siehe `RELEASING.md`.
+- Alle Änderungen MÜSSEN in der Änderungshistorie dokumentiert werden: `docs/chapters/93_anhang_aenderungen.adoc`.
+- Versions-Attribute stehen in `attributes.adoc`.
 
 ## Änderungsdisziplin
 - Änderungen an Grenzwerten: immer mit kurzer Begründung + betroffene Kapitel referenzieren.

@@ -1,0 +1,40 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+[appendix]
+= Änderungshistorie
+
+[cols="1,2,6", options="header"]
+|===
+| Fassung | Datum | Änderung
+
+| 0.2.0
+| 2026-12-22
+a|
+* Ein Dokument nur für {spurweite} mm, gegliedert in vier Teile; Aufteilung in Core und Spurweiten entfällt
+* Technischer Teil ausgearbeitet: Schiene, Schwellen, Bettung, Räder, Fahrgestell, Bremse, Lokomotive
+* Kapitel Gleisgeometrie und Oberbau sowie Tabellen aus dem Entwurf 0.1.2 übernommen und angepasst
+* Reifegrade eingeführt
+* Geänderte Grenzwerte:
+** Längsneigung {neigung-normal} % ohne und {neigung-mittelschiene} % mit Mittelschiene statt 5 %, 8 % und 3 %; Abzug im Bogen nach Formel
+** Mindestradius {radius-strecke} m statt 5,5 m bei 600 mm Achsstand
+** Geschwindigkeit im Bogen durch Kippsicherheit begrenzt; 15 km/h waren bei 5,5 m Radius nicht standsicher
+** Haftwert beim Bremsen {mu-bremsen} statt 0,12
+** Bremsweg {bg-bremsweg-v2} m statt 15 m, passend zur geforderten Verzögerung
+** Einzelne Radüberlast nur noch nach Lastklasse, Faktor 1,6 entfällt
+** Keine Überhöhung
+** Kleinster Raddurchmesser {min-raddurchmesser} mm statt 80 mm
+
+| 0.1.2
+| 2026-02-01
+| Inhalt der Anhänge A und B ergänzt (Entwurf, nicht veröffentlicht)
+
+| 0.1.1
+| 2025-12-28
+| Aktualisierung der Geschwindigkeitsklassen-Parameter und Ergänzung der Parameter-Übersicht
+
+| 0.1.0
+| 2025-12-28
+| Initiale Version mit Parametern für Lastklassen, Geschwindigkeitsklassen und Mindestradien
+|===

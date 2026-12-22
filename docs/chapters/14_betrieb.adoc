@@ -1,0 +1,73 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+= Bedienung und Betrieb
+
+[abstract]
+Dieses Kapitel definiert Bedienung, Geschwindigkeiten, Betriebszustände und Rangieren.
+
+== Klasse der Strecke
+
+Jeder Abschnitt MUSS vor der ersten Fahrt eine Klasse nach <<streckenklassifizierung>> erhalten. Für die Inbetriebnahme gilt *L2/V3/BG*. Höhere Klassen folgen erst nach bestandenen Bremsversuchen. +
+_Reifegrad: Arbeitswert_
+
+== Zulässige Geschwindigkeit
+
+Es gilt immer der kleinste Wert aus:
+
+* Klasse der Strecke (<<geschwindigkeitsklassen>>)
+* Bogenradius (<<bogengeschwindigkeit>>)
+* Bremsweg und Sicht (<<bremse>>)
+* Zustand der Schiene
+
+== Wer bedient
+
+. Zuerst geht der Bediener neben dem Zug.
+. Mitfahren ist erst nach bestandenen Bremsversuchen zulässig.
+. Eine Fernsteuerung folgt gegebenenfalls später.
+
+Vor der ersten Fahrt erhält jeder Bediener eine kurze Einweisung. Die Betriebsregeln MÜSSEN auf eine Seite passen und am Zug aushängen.
+
+== Vor jeder Fahrt
+
+. Gleis frei, keine Personen oder Tiere im Lichtraum
+. Kupplungen geschlossen, Schläuche verbunden
+. Druck am Ende der Schleife vorhanden
+. Bremsprobe: Loslassen, alle Räder blockieren
+. Ladung gesichert, nichts steht über
+
+== Betriebszustände
+
+[cols="1,2,4", options="header"]
+|===
+| Zustand | Haftwert | Regel
+
+| Trocken | {mu-ideal} | Normalbetrieb
+| Nass | {mu-bremsen} | Normalbetrieb, Grundlage aller Nachweise
+| Laub, Schmutz | {mu-laub} bis {mu-extrem} | Gefällestrecken vorher reinigen
+| Eis, Schnee | unbekannt | kein Betrieb in Abschnitten mit Gefälle
+|===
+
+_Reifegrad: Arbeitswert_
+
+// TODO(#59): Winterbetrieb nach ersten Erfahrungen überarbeiten
+// TODO(#55): Regeln für Fahrten in Baustellen ergänzen
+// TODO(#57): Fahrten bei Dunkelheit regeln
+_Offen: Winterbetrieb, Fahrten in Baustellen und bei Dunkelheit._
+
+== Rangieren
+
+* Schritttempo, höchstens {v3-max} km/h
+* Einzelne Loren DÜRFEN von Hand geschoben werden, nur in der Ebene und mit angeschlossener Druckluft
+* Abgestellte Fahrzeuge stehen ohne Luft, die Feder hält sie
+
+// TODO(#62): Rangieren mit mehreren Abstellgleisen ausarbeiten
+_Offen: Betrieb mit mehreren Abstellgleisen._
+
+== Abweichungen und Sondertransporte
+
+// TODO(#74): Baustellenbetrieb ausarbeiten
+// TODO(#75): Betrieb unter eingeschränkten Bedingungen ausarbeiten
+// TODO(#76): Temporäre Last- und Geschwindigkeitsänderungen ausarbeiten
+Abweichungen von dieser Spezifikation MÜSSEN vor der Fahrt begründet und aufgeschrieben werden. Für Lasten über der Lastklasse gelten die Regeln für Sondertransporte in <<lasten>>.

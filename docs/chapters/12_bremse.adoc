@@ -1,0 +1,131 @@
+ifndef::sbo-header-loaded[]
+include::../common-header.adoc[]
+endif::[]
+
+[#bremse]
+= Bremse und Druckluft
+
+[abstract]
+Dieses Kapitel definiert die selbsttätige Bremse, die Bremszange, die Druckluft und die Bremsnachweise.
+
+== Grundsatz
+
+Jedes Fahrzeug bremst von selbst:
+
+* Eine *Feder schließt* die Bremse.
+* *Druckluft öffnet* sie.
+* Fehlt die Luft, steht das Fahrzeug.
+
+_Reifegrad: Festgelegt_
+
+== Bremsarten
+
+[cols="2,3,3", options="header"]
+|===
+| Bremse | Wirkung | Anwendung
+
+| Radbremse | auf alle Achsen jedes Fahrzeugs | immer
+| Bremszange | klemmt am Steg der Mittelschiene | Abschnitte über {neigung-normal} %
+| Feststellbremse | geschlossene Feder ohne Luft | jedes abgestellte Fahrzeug
+| Handlöser | öffnet die Bremse, solange er gehalten wird | nur im Notfall
+| Energierückgewinnung | elektrische Bremse der Lokomotive | zählt nicht als Bremse im Nachweis
+|===
+
+* Jede Lore MUSS eine eigene Bremszange haben, bevor sie einen Abschnitt mit Mittelschiene befährt.
+* Der Handlöser MUSS beim Loslassen selbst zurückgehen. Er ist nicht für den normalen Betrieb bestimmt.
+
+_Reifegrad: Festgelegt_
+
+== Druckluft
+
+=== Aufbau
+
+* Zwei Leitungen laufen als Schleife durch den ganzen Zug.
+* An jedem Wagenende sitzen ein Schlauch und eine Buchse, die über Kreuz verbunden werden.
+* Die Lokomotive speist die eine Leitung und überwacht den Druck auf beiden.
+* Nur die Buchse an der Lokomotive schließt selbst. Buchsen an den Loren MÜSSEN frei durchgängig sein.
+
+Reißt der Zug, werden so beide Zugteile drucklos und bremsen. Würden auch die Buchsen der Loren schließen, bliebe im vorderen Teil Druck gefangen.
+
+_Reifegrad: Schleife festgelegt, Buchsen Arbeitswert_
+
+=== Bedienung
+
+* Ein abstufbares Bremsventil und ein Totmannventil liegen in Reihe.
+* Loslassen des Totmannventils MUSS alle Bremsen schließen.
+* Ein Manometer zeigt den Druck am Ende der Schleife.
+* Bei einer späteren Fernsteuerung MUSS der Abriss der Funkverbindung alle Bremsen schließen.
+
+Anfangs wird ein Druckbehälter auf dem Triebkopf aus einem ortsfesten Kompressor gefüllt. +
+_Reifegrad: Arbeitswert_
+
+== Mindestbremsvermögen
+
+[cols="2,2,3", options="header"]
+|===
+| Betriebsart | Verzögerung in der Ebene | größter Bremsweg bei {v2-max} km/h
+
+| BG, BA | {bg-brems-verzoegerung} m/s² | {bg-bremsweg-v2} m
+| BP | {bp-brems-verzoegerung} m/s² | {bp-bremsweg-v2} m
+|===
+
+Der Bremsweg zählt ab dem Schließen der Bremse, ohne Reaktionszeit.
+
+== Bremsweg
+
+[stem]
+++++
+s = v * t_"R" + v^2 / (2 * a_"eff")
+++++
+
+[stem]
+++++
+a_"eff" <= g * (mu_"Bremsen" - i)
+++++
+
+Beispiel für {neigung-normal} % Gefälle, nasse Schiene und 1 s Reaktionszeit:
+
+[cols="2,2,2", options="header"]
+|===
+| Geschwindigkeit | reiner Bremsweg | mit Reaktionszeit
+
+| 5 km/h | 2,0 m | 3,4 m
+| 10 km/h | 7,9 m | 10,6 m
+| 15 km/h | 17,7 m | 21,9 m
+|===
+
+Die Strecke MUSS so weit einsehbar sein, wie der Zug zum Anhalten braucht. Sonst MUSS langsamer gefahren werden.
+
+== Halten im Gefälle
+
+Jedes Fahrzeug MUSS allein und voll beladen auf der steilsten zugelassenen Strecke stehen bleiben, bei nasser Schiene und ohne Druckluft.
+
+[cols="2,3", options="header"]
+|===
+| Strecke | Nachweis
+
+| bis {neigung-normal} % | Radbremse mit Haftwert {mu-bremsen}
+| über {neigung-normal} % | Bremszange allein, Sicherheit {sicherheit-tragend}
+|===
+
+== Bremszange
+
+* Backen greifen beidseitig am Steg an, seitlich verschiebbar und mittig zentriert.
+* Für eine Lore mit 500 kg auf {neigung-mittelschiene} % ist eine Federkraft von rund *{zange-federkraft} N* anzusetzen. Darin sind Halten, Anhalten mit 0,5 m/s² und Sicherheit {sicherheit-tragend} enthalten, bei einem Reibwert von 0,3. +
+_Reifegrad: Überschlag, durch Versuch zu bestätigen_
+* Ohne Druckluft ist die Zange geschlossen und kann nicht einfädeln. Vor dem Abschnitt mit Mittelschiene MUSS der Zug mit Luft versorgt sein.
+
+== Bremsversuche
+
+Vor der ersten Nutzung und nach jeder Änderung an der Bremse MÜSSEN folgende Versuche bestanden und aufgeschrieben werden:
+
+. trocken, leer
+. trocken, voll beladen
+. nass, voll beladen
+. Schlauch während der Fahrt abgezogen
+. Abstellen im steilsten Gefälle ohne Druckluft, 30 Minuten
+
+== Personenverkehr
+
+// TODO(#38): Zweite unabhängige Bremse für Personenverkehr ausarbeiten
+_Offen: siehe <<personenverkehr>>._
